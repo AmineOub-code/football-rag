@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Football RAG · démo dans le navigateur</title>
+<meta name="description" content="Questions-réponses sur des matchs de football (StatsBomb Open Data) : chaque réponse cite sa source, sinon le système refuse.">
+<link rel="stylesheet" href="site-base.css">
+<link rel="stylesheet" href="football-rag.css">
+</head>
+<body>
+<main class="wrap" style="padding:40px 24px 64px;display:flex;flex-direction:column;gap:20px">
+  <div>
+    <div class="eyebrow">Démo · Football RAG</div>
+    <h2 style="margin-top:8px">Questions sur 173 matchs, réponses sourcées</h2>
+    <p class="muted" style="margin-top:10px;max-width:46em">Ligue 1 du PSG 2021/22 et 2022/23, Coupe du monde 2022, Euro 2024. Le corpus est généré à partir des données StatsBomb Open Data. Code : <a href="https://github.com/AmineOub-code/football-rag">github.com/AmineOub-code/football-rag</a>.</p>
+  </div>
+  <!-- FRAG-SNIPPET:START -->
+  <div class="bench" id="frag-app">
+    <div class="bench-head"><span class="tag">Démo · Football RAG, réponses sourcées</span><span class="live">tout dans le navigateur</span></div>
+    <div class="bench-body full">
+      <div class="frag-grid">
+        <div class="controls" style="display:flex;flex-direction:column;gap:14px">
+          <form class="say" id="frag-form">
+            <label for="frag-q" class="lbl" style="flex-basis:100%">Votre question sur un match, une équipe ou un joueur</label>
+            <input type="text" id="frag-q" maxlength="200" autocomplete="off" value="Qui a remporté la Coupe du monde 2022 ?">
+            <button class="btn primary" type="submit">Demander</button>
+          </form>
+          <div class="lbl">Exemples, dont des questions hors corpus :</div>
+          <div class="samples" id="frag-samples" aria-label="Questions à essayer"></div>
+          <p class="lbl">Tout tourne dans votre navigateur : recherche BM25 et réponse extractive, sans LLM. Chaque phrase de la réponse est copiée d'un passage du corpus ; si la question n'est pas couverte, le système refuse.</p>
+          <p class="lbl mono" id="frag-stats" aria-live="polite"></p>
+        </div>
+        <div class="frag-out" id="frag-out" aria-live="polite">
+          <p class="frag-placeholder">Posez une question ou cliquez sur un exemple.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+  <!-- FRAG-SNIPPET:END -->
+  <p class="lbl">Données : StatsBomb Open Data (https://github.com/statsbomb/open-data). Limite connue : la recherche est lexicale, une question formulée avec d'autres mots que le corpus peut être refusée ou mal comprise.</p>
+</main>
+<script src="football-rag-data.js"></script>
+<script src="football-rag.js"></script>
+</body>
+</html>

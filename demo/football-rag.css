@@ -1,0 +1,16 @@
+/* Football RAG demo: styles specific to the demo. Uses the portfolio's CSS variables (--accent, --line, ...). */
+#frag-app .frag-grid{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:24px}
+@media (max-width: 860px){#frag-app .frag-grid{grid-template-columns:minmax(0,1fr)}}
+#frag-app .frag-out{display:flex;flex-direction:column;gap:12px;min-width:0}
+#frag-app .frag-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+#frag-app .frag-answer{font-size:17px;line-height:1.55;border-left:3px solid var(--accent);padding:6px 12px;background:var(--accent-soft);border-radius:0 4px 4px 0}
+#frag-app .frag-cite{border:1px solid transparent;cursor:pointer;min-height:36px;text-align:left;overflow-wrap:anywhere}
+#frag-app .frag-cite[aria-pressed="true"]{border-color:var(--accent)}
+#frag-app .frag-src{border:1px solid var(--line);border-radius:6px;padding:12px 14px;background:var(--paper);display:flex;flex-direction:column;gap:6px}
+#frag-app .frag-src-head{font-size:12.5px;color:var(--muted);overflow-wrap:anywhere}
+#frag-app .frag-src-body{font-size:15px;white-space:pre-line;max-height:260px;overflow:auto}
+#frag-app mark{background:var(--signal-soft);color:var(--ink);border-bottom:2px solid var(--signal);padding:0 1px}
+#frag-app .frag-small{font-size:12.5px;line-height:1.35;overflow-wrap:anywhere}
+#frag-app .frag-why table{font-size:14px}
+#frag-app .frag-placeholder{color:var(--muted);font-size:15px}
+#frag-app .samples button{text-align:left}
