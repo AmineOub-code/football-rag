@@ -1,14 +1,14 @@
 # Euro 2024 · vue d'ensemble
 
 ## Couverture des données Euro 2024
-Les données ouvertes StatsBomb de Euro 2024 contiennent les 51 matchs de la compétition.
+Les données ouvertes StatsBomb de l'Euro 2024 contiennent les 51 matchs de la compétition.
 
-## Vainqueur de la Euro 2024
-Espagne a remporté la Euro 2024 en battant Angleterre en finale.
-Finale de la Euro 2024 (14 juillet 2024) : Espagne 2 - 1 Angleterre.
+## Vainqueur de l'Euro 2024
+Espagne a remporté l'Euro 2024 en battant Angleterre en finale.
+Finale de l'Euro 2024 (14 juillet 2024) : Espagne 2 - 1 Angleterre.
 
 ## Nombre de buts en Euro 2024
-Les 51 matchs de Euro 2024 présents dans les données comptent 117 buts au total.
+Les 51 matchs de l'Euro 2024 présents dans les données comptent 117 buts au total.
 
 ## Meilleurs buteurs Euro 2024
 1. Cody Gakpo (Pays-Bas) : 3 buts pour 0,88 xG en Euro 2024.

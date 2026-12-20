@@ -501,7 +501,7 @@
    617
   ],
   "status": "grounded",
-  "answer": "Les 32 matchs de Ligue 1 2022/2023 présents dans les données comptent 111 buts au total. Neymar totalise 7,40 xG en Ligue 1 2022/2023, pour 33 tirs."
+  "answer": "Les 32 matchs de la Ligue 1 2022/2023 présents dans les données comptent 111 buts au total. Neymar totalise 7,40 xG en Ligue 1 2022/2023, pour 33 tirs."
  },
  {
   "id": "q037",
@@ -557,7 +557,7 @@
    1531
   ],
   "status": "grounded",
-  "answer": "Espagne a joué 7 matchs en Euro 2024 : 7 victoires, 0 nul et 0 défaite (après prolongations, hors tirs au but). Espagne a remporté la finale de la Euro 2024."
+  "answer": "Espagne a joué 7 matchs en Euro 2024 : 7 victoires, 0 nul et 0 défaite (après prolongations, hors tirs au but). Espagne a remporté la finale de l'Euro 2024."
  },
  {
   "id": "q041",
@@ -603,7 +603,7 @@
  },
  {
   "id": "q044",
-  "question": "Qui a remporté la Euro 2024 ?",
+  "question": "Qui a remporté l'Euro 2024 ?",
   "type": "vainqueur",
   "top": [
    314,
@@ -613,7 +613,7 @@
    119
   ],
   "status": "grounded",
-  "answer": "Espagne a remporté la finale de la Euro 2024. Espagne a remporté la Euro 2024 en battant Angleterre en finale."
+  "answer": "Espagne a remporté la finale de l'Euro 2024. Espagne a remporté l'Euro 2024 en battant Angleterre en finale."
  },
  {
   "id": "q045",

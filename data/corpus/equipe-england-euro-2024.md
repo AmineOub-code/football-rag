@@ -10,7 +10,7 @@ Angleterre a marqué 8 buts et en a encaissé 6 en Euro 2024.
 Angleterre a créé 6,57 xG et en a concédé 6,10 en Euro 2024.
 
 ## Parcours de Angleterre en Euro 2024
-Angleterre a perdu la finale de la Euro 2024.
+Angleterre a perdu la finale de l'Euro 2024.
 
 ## Meilleurs buteurs de Angleterre en Euro 2024
 Meilleurs buteurs de Angleterre en Euro 2024 : Harry Kane (3 buts), Jude Bellingham (2 buts), Bukayo Saka (1 but), Cole Palmer (1 but), Ollie Watkins (1 but).

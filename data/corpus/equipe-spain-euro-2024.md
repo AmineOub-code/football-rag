@@ -10,7 +10,7 @@ Espagne a marqué 15 buts et en a encaissé 4 en Euro 2024.
 Espagne a créé 10,56 xG et en a concédé 6,45 en Euro 2024.
 
 ## Parcours de Espagne en Euro 2024
-Espagne a remporté la finale de la Euro 2024.
+Espagne a remporté la finale de l'Euro 2024.
 
 ## Meilleurs buteurs de Espagne en Euro 2024
 Meilleurs buteurs de Espagne en Euro 2024 : Daniel Olmo (3 buts), Fabián Ruiz (2 buts), Nico Williams (2 buts), Daniel Carvajal (1 but), Ferrán Torres (1 but).

@@ -11,7 +11,7 @@ import json
 import random
 from pathlib import Path
 
-from .corpus import plural
+from .corpus import plural, the
 
 UNANSWERABLE = [
     "Quel est le salaire de Kylian Mbappé ?",
@@ -80,7 +80,7 @@ def build_eval(manifest: dict, seed: int = 42) -> list[dict]:
     for c in manifest["competitions"]:
         winner = next((m["winner"] for m in matches if m["comp"] == c["comp"] and m["stage"] == "Finale"), None)
         if winner:
-            add("vainqueur", f"Qui a remporté la {c['comp']} ?", c["doc"], "Vainqueur", [winner])
+            add("vainqueur", f"Qui a remporté {the(c['comp'])} ?", c["doc"], "Vainqueur", [winner])
     # paraphrases: same facts, different wording (no template word such as "score" or "marqué")
     for m in rng.sample(matches, 3):
         add("paraphrase", f"Comment s'est terminée la rencontre entre {m['home']} et {m['away']} "

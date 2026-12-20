@@ -90,8 +90,8 @@
         "recall@1": 0.56,
         "recall@3": 0.82,
         "recall@5": 0.9,
-        "mrr": 0.698,
-        "ndcg@5": 0.748887125326609
+        "mrr": 0.7013333333333334,
+        "ndcg@5": 0.7515057203980381
       },
       "by_type": {
         "buteur": {
@@ -155,8 +155,8 @@
           "recall@1": 0.0,
           "recall@3": 1.0,
           "recall@5": 1.0,
-          "mrr": 0.3333333333333333,
-          "ndcg@5": 0.5
+          "mrr": 0.41666666666666663,
+          "ndcg@5": 0.5654648767857288
         },
         "xg": {
           "n": 6,
@@ -260,7 +260,7 @@
       "grounded_but_wrong_rate": 0.08,
       "correct_refusal_rate": 0.5833333333333334,
       "overall_accuracy": 0.8225806451612904,
-      "latency_ms_median": 12.363998500006801
+      "latency_ms_median": 5.359699999985423
     },
     "0.5": {
       "answer_accuracy": 0.88,
@@ -268,7 +268,7 @@
       "grounded_but_wrong_rate": 0.06,
       "correct_refusal_rate": 1.0,
       "overall_accuracy": 0.9032258064516129,
-      "latency_ms_median": 13.70277699993494
+      "latency_ms_median": 5.535721500109503
     },
     "0.6": {
       "answer_accuracy": 0.84,
@@ -276,7 +276,7 @@
       "grounded_but_wrong_rate": 0.06,
       "correct_refusal_rate": 1.0,
       "overall_accuracy": 0.8709677419354839,
-      "latency_ms_median": 12.955478000037601
+      "latency_ms_median": 4.567732499936028
     },
     "0.7": {
       "answer_accuracy": 0.72,
@@ -284,7 +284,7 @@
       "grounded_but_wrong_rate": 0.0,
       "correct_refusal_rate": 1.0,
       "overall_accuracy": 0.7741935483870968,
-      "latency_ms_median": 13.508643999955439
+      "latency_ms_median": 4.780636999953458
     }
   },
   "per_type": {

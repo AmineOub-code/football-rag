@@ -1,10 +1,10 @@
 # Ligue 1 2021/2022 · vue d'ensemble
 
 ## Couverture des données Ligue 1 2021/2022
-Les données ouvertes StatsBomb de Ligue 1 2021/2022 contiennent 26 matchs, uniquement ceux du PSG.
+Les données ouvertes StatsBomb de la Ligue 1 2021/2022 contiennent 26 matchs, uniquement ceux du PSG.
 
 ## Nombre de buts en Ligue 1 2021/2022
-Les 26 matchs de Ligue 1 2021/2022 présents dans les données comptent 84 buts au total.
+Les 26 matchs de la Ligue 1 2021/2022 présents dans les données comptent 84 buts au total.
 
 ## Meilleurs buteurs Ligue 1 2021/2022
 1. Kylian Mbappé (Paris Saint-Germain) : 22 buts pour 15,22 xG en Ligue 1 2021/2022.

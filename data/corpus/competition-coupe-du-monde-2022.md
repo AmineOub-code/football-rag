@@ -1,14 +1,14 @@
 # Coupe du monde 2022 · vue d'ensemble
 
 ## Couverture des données Coupe du monde 2022
-Les données ouvertes StatsBomb de Coupe du monde 2022 contiennent les 64 matchs de la compétition.
+Les données ouvertes StatsBomb de la Coupe du monde 2022 contiennent les 64 matchs de la compétition.
 
 ## Vainqueur de la Coupe du monde 2022
 Argentine a remporté la Coupe du monde 2022 en battant France en finale.
 Finale de la Coupe du monde 2022 (18 décembre 2022) : Argentine 3 - 3 France, Argentine vainqueur aux tirs au but (4 - 2).
 
 ## Nombre de buts en Coupe du monde 2022
-Les 64 matchs de Coupe du monde 2022 présents dans les données comptent 172 buts au total.
+Les 64 matchs de la Coupe du monde 2022 présents dans les données comptent 172 buts au total.
 
 ## Meilleurs buteurs Coupe du monde 2022
 1. Kylian Mbappé (France) : 8 buts pour 4,23 xG en Coupe du monde 2022.

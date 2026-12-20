@@ -10,7 +10,7 @@ Paris Saint-Germain a marqué 61 buts et en a encaissé 23 en Ligue 1 2021/2022.
 Paris Saint-Germain a créé 53,96 xG et en a concédé 25,34 en Ligue 1 2021/2022.
 
 ## Parcours de Paris Saint-Germain en Ligue 1 2021/2022
-Les données ouvertes StatsBomb de Ligue 1 2021/2022 ne contiennent que les matchs du PSG.
+Les données ouvertes StatsBomb de la Ligue 1 2021/2022 ne contiennent que les matchs du PSG.
 
 ## Meilleurs buteurs de Paris Saint-Germain en Ligue 1 2021/2022
 Meilleurs buteurs de Paris Saint-Germain en Ligue 1 2021/2022 : Kylian Mbappé (22 buts), Neymar (11 buts), Lionel Messi (6 buts), Danilo Pereira (4 buts), Marquinhos (4 buts).

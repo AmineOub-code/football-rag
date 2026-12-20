@@ -10,7 +10,7 @@ Paris Saint-Germain a marqué 80 buts et en a encaissé 31 en Ligue 1 2022/2023.
 Paris Saint-Germain a créé 65,63 xG et en a concédé 36,53 en Ligue 1 2022/2023.
 
 ## Parcours de Paris Saint-Germain en Ligue 1 2022/2023
-Les données ouvertes StatsBomb de Ligue 1 2022/2023 ne contiennent que les matchs du PSG.
+Les données ouvertes StatsBomb de la Ligue 1 2022/2023 ne contiennent que les matchs du PSG.
 
 ## Meilleurs buteurs de Paris Saint-Germain en Ligue 1 2022/2023
 Meilleurs buteurs de Paris Saint-Germain en Ligue 1 2022/2023 : Kylian Mbappé (27 buts), Lionel Messi (16 buts), Neymar (12 buts), Achraf Hakimi (5 buts), Carlos Soler (3 buts).

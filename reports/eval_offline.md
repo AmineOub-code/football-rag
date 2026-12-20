@@ -9,17 +9,17 @@
 | Mode | Recall@1 | Recall@3 | Recall@5 | MRR |
 |---|---|---|---|---|
 | bm25 | 66.0 % | 100.0 % | 100.0 % | 0.820 |
-| dense | 56.0 % | 82.0 % | 90.0 % | 0.698 |
+| dense | 56.0 % | 82.0 % | 90.0 % | 0.701 |
 | hybrid | 68.0 % | 94.0 % | 98.0 % | 0.791 |
 
 ## Réponses
 
 | Seuil | Réponses correctes | Refus à tort | Réponse fausse | Refus corrects (hors corpus) | Latence médiane |
 |---|---|---|---|---|---|
-| 0.4 | 88.0 % | 4.0 % | 8.0 % | 58.3 % | 12.4 ms |
-| **0.5 (défaut)** | 88.0 % | 6.0 % | 6.0 % | 100.0 % | 13.7 ms |
-| 0.6 | 84.0 % | 10.0 % | 6.0 % | 100.0 % | 13.0 ms |
-| 0.7 | 72.0 % | 28.0 % | 0.0 % | 100.0 % | 13.5 ms |
+| 0.4 | 88.0 % | 4.0 % | 8.0 % | 58.3 % | 5.4 ms |
+| **0.5 (défaut)** | 88.0 % | 6.0 % | 6.0 % | 100.0 % | 5.5 ms |
+| 0.6 | 84.0 % | 10.0 % | 6.0 % | 100.0 % | 4.6 ms |
+| 0.7 | 72.0 % | 28.0 % | 0.0 % | 100.0 % | 4.8 ms |
 
 ## Réponses par type de question (seuil par défaut)
 
@@ -36,7 +36,7 @@
 | vainqueur | 2 | 100.0 % |
 | xg | 6 | 100.0 % |
 
-Latence médiane de bout en bout (recherche + réponse) : 13.3 ms.
+Latence médiane de bout en bout (recherche + réponse) : 4.6 ms.
 
 ## Échecs (seuil par défaut)
 

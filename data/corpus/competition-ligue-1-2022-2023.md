@@ -1,10 +1,10 @@
 # Ligue 1 2022/2023 · vue d'ensemble
 
 ## Couverture des données Ligue 1 2022/2023
-Les données ouvertes StatsBomb de Ligue 1 2022/2023 contiennent 32 matchs, uniquement ceux du PSG.
+Les données ouvertes StatsBomb de la Ligue 1 2022/2023 contiennent 32 matchs, uniquement ceux du PSG.
 
 ## Nombre de buts en Ligue 1 2022/2023
-Les 32 matchs de Ligue 1 2022/2023 présents dans les données comptent 111 buts au total.
+Les 32 matchs de la Ligue 1 2022/2023 présents dans les données comptent 111 buts au total.
 
 ## Meilleurs buteurs Ligue 1 2022/2023
 1. Kylian Mbappé (Paris Saint-Germain) : 27 buts pour 23,30 xG en Ligue 1 2022/2023.

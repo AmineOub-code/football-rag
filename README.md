@@ -106,7 +106,7 @@ configuration par défaut (`reports/eval_offline.md`, reproductible avec la comm
 | Recherche | Recall@1 | Recall@3 | Recall@5 | MRR |
 |---|---|---|---|---|
 | **BM25 (défaut)** | 66,0 % | **100 %** | **100 %** | **0,820** |
-| Embeddings (n-grammes de caractères) | 56,0 % | 82,0 % | 90,0 % | 0,698 |
+| Embeddings (n-grammes de caractères) | 56,0 % | 82,0 % | 90,0 % | 0,701 |
 | Hybride (RRF) | 68,0 % | 94,0 % | 98,0 % | 0,791 |
 
 | Seuil d'abstention | Réponses correctes | Refus à tort | Réponse fausse | Refus corrects (hors corpus) |
@@ -118,7 +118,7 @@ configuration par défaut (`reports/eval_offline.md`, reproductible avec la comm
 
 Par type de question, au seuil 0,5 : **100 %** sur les 44 questions formulées comme le corpus (score, buteur, xG,
 date, joueur, équipe, vainqueur) et sur les 12 questions hors corpus, **0 %** sur les 6 paraphrases. Latence
-médiane : environ 5 ms par question en Python sur un processeur de serveur, quelques millisecondes dans le
+médiane : 5 à 10 ms par question en Python (conteneur cloud, 2 cœurs), quelques millisecondes dans le
 navigateur.
 
 ### Ce que disent ces chiffres, sans les embellir

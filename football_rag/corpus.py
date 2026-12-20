@@ -65,6 +65,11 @@ def plural(n: int, word: str, plural_form: str | None = None) -> str:
     return f"{n} {word if n < 2 else (plural_form or word + 's')}"
 
 
+def the(comp: str) -> str:
+    """French article: 'la Coupe du monde 2022', "l'Euro 2024", 'la Ligue 1 2021/2022'."""
+    return f"l'{comp}" if comp[0] in "AEIOUÉ" else f"la {comp}"
+
+
 def xg_fr(x: float) -> str:
     return f"{x:.2f}".replace(".", ",")
 
@@ -350,12 +355,12 @@ def team_doc(team: str, comp: str, ms: list[Match], scorers: list[tuple[str, int
     lines.append(f"{t} a créé {xg_fr(r['xg'])} xG et en a concédé {xg_fr(r['xga'])} en {comp}.")
     lines += ["", f"## Parcours de {t} en {comp}"]
     if comp.startswith("Ligue 1"):
-        lines.append(f"Les données ouvertes StatsBomb de {comp} ne contiennent que les matchs du PSG.")
+        lines.append(f"Les données ouvertes StatsBomb de {the(comp)} ne contiennent que les matchs du PSG.")
     else:
         last = max(ms, key=lambda m: (STAGE_ORDER.index(m.stage) if m.stage in STAGE_ORDER else 0, m.date))
         if last.stage == "Final":
             res = "a remporté" if last.winner() == team else "a perdu"
-            lines.append(f"{t} {res} la finale de la {comp}.")
+            lines.append(f"{t} {res} la finale de {the(comp)}.")
         else:
             lines.append(f"Dernier match de {t} en {comp} : {STAGE_FR[last.stage]}.")
     if scorers:
@@ -391,19 +396,21 @@ def player_doc(player: str, comp: str, s: dict) -> str:
 def competition_doc(comp: str, ms: list[Match], top: list[tuple[str, str, int, float]]) -> str:
     lines = [f"# {comp} · vue d'ensemble", "", f"## Couverture des données {comp}"]
     if comp.startswith("Ligue 1"):
-        lines.append(f"Les données ouvertes StatsBomb de {comp} contiennent {len(ms)} matchs, uniquement ceux du PSG.")
+        lines.append(f"Les données ouvertes StatsBomb de {the(comp)} contiennent {len(ms)} matchs, "
+                     f"uniquement ceux du PSG.")
     else:
-        lines.append(f"Les données ouvertes StatsBomb de {comp} contiennent les {len(ms)} matchs de la compétition.")
+        lines.append(f"Les données ouvertes StatsBomb de {the(comp)} contiennent les {len(ms)} matchs "
+                     f"de la compétition.")
         final = [m for m in ms if m.stage == "Final"]
         if final:
             f = final[0]
-            lines += ["", f"## Vainqueur de la {comp}"]
-            lines.append(f"{team_fr(f.winner())} a remporté la {comp} en battant "
+            lines += ["", f"## Vainqueur de {the(comp)}"]
+            lines.append(f"{team_fr(f.winner())} a remporté {the(comp)} en battant "
                          f"{team_fr(f.away if f.winner() == f.home else f.home)} en finale.")
-            lines.append(f"Finale de la {comp} ({date_fr(f.date)}) : {score_line(f)}.")
+            lines.append(f"Finale de {the(comp)} ({date_fr(f.date)}) : {score_line(f)}.")
     goals = sum(m.home_score + m.away_score for m in ms)
     lines += ["", f"## Nombre de buts en {comp}"]
-    lines.append(f"Les {len(ms)} matchs de {comp} présents dans les données comptent {goals} buts au total.")
+    lines.append(f"Les {len(ms)} matchs de {the(comp)} présents dans les données comptent {goals} buts au total.")
     lines += ["", f"## Meilleurs buteurs {comp}"]
     for rank, (p, team, g, xg) in enumerate(top, start=1):
         lines.append(f"{rank}. {p} ({team_fr(team)}) : {plural(g, 'but')} pour {xg_fr(xg)} xG en {comp}.")
