@@ -25,7 +25,9 @@ jobs:
       - name: Tests
         run: pytest -q
       - name: Evaluation (offline, deterministic)
-        run: football-rag eval --out reports/ci_eval.md
+        run: |
+          football-rag eval --out reports/ci_eval.md
+          football-rag eval-v2 --out reports/ci_eval_v2.md
 
   demo-js:
     runs-on: ubuntu-latest

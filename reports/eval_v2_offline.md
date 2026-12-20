@@ -55,7 +55,7 @@ Reproduire : `football-rag eval-v2 --out reports/eval_v2_offline.md`.
 | xg | 6 | 0 % → 0 % | 100 % → 100 % | 0.31 → 0.33 | 100 % → **100 %** |
 | xg_paraphrase | 5 | 0 % → 60 % | 40 % → 100 % | 0.12 → 0.73 | 0 % → **100 %** |
 
-Latence médiane par question : 11.1 ms avant, 6.3 ms après.
+Latence médiane par question : 11.6 ms avant, 6.3 ms après.
 
 ### Échecs restants (après)
 
@@ -91,7 +91,7 @@ Aucun.
 | temporel | 10 | 40 % → 90 % | 70 % → 100 % | 0.49 → 0.95 | 50 % → **100 %** |
 | xg_paraphrase | 5 | 0 % → 60 % | 60 % → 100 % | 0.23 → 0.73 | 0 % → **100 %** |
 
-Latence médiane par question : 9.4 ms avant, 6.4 ms après.
+Latence médiane par question : 10.0 ms avant, 6.5 ms après.
 
 ### Échecs restants (après)
 

@@ -15,7 +15,7 @@
      "answer_accuracy": 0.5517241379310345,
      "false_refusal": 0.3448275862068966,
      "correct_refusal": 0.9,
-     "latency_ms_median": 11.11232799996742
+     "latency_ms_median": 11.610087999997631
     },
     "v1": {
      "n": 62,
@@ -28,7 +28,7 @@
      "answer_accuracy": 0.88,
      "false_refusal": 0.06,
      "correct_refusal": 1.0,
-     "latency_ms_median": 12.90947600000436
+     "latency_ms_median": 13.55147400010992
     },
     "v2": {
      "n": 84,
@@ -41,7 +41,7 @@
      "answer_accuracy": 0.30303030303030304,
      "false_refusal": 0.5606060606060606,
      "correct_refusal": 0.8333333333333334,
-     "latency_ms_median": 10.350147500048479
+     "latency_ms_median": 10.553016000017124
     },
     "by_category": {
      "buteur": {
@@ -54,7 +54,7 @@
       "mrr": 0.3095238095238095,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 15.736168999865185
+      "latency_ms_median": 16.61569599991708
      },
      "buteur_paraphrase": {
       "n": 6,
@@ -66,7 +66,7 @@
       "mrr": 0.03333333333333333,
       "answer_accuracy": 0.16666666666666666,
       "false_refusal": 0.3333333333333333,
-      "latency_ms_median": 12.036715500016726
+      "latency_ms_median": 12.103876500077604
      },
      "comparaison": {
       "n": 8,
@@ -78,7 +78,7 @@
       "mrr": 0.3854166666666667,
       "answer_accuracy": 0.125,
       "false_refusal": 0.875,
-      "latency_ms_median": 11.705908000067211
+      "latency_ms_median": 11.805666000100246
      },
      "competition": {
       "n": 4,
@@ -90,7 +90,7 @@
       "mrr": 0.625,
       "answer_accuracy": 0.0,
       "false_refusal": 1.0,
-      "latency_ms_median": 9.472768500017992
+      "latency_ms_median": 9.695474500063028
      },
      "date": {
       "n": 5,
@@ -102,7 +102,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 13.38945100019373
+      "latency_ms_median": 14.015556000003926
      },
      "deroule": {
       "n": 6,
@@ -114,7 +114,7 @@
       "mrr": 0.6666666666666666,
       "answer_accuracy": 0.6666666666666666,
       "false_refusal": 0.16666666666666666,
-      "latency_ms_median": 13.488006499983385
+      "latency_ms_median": 13.806593500021336
      },
      "equipe": {
       "n": 5,
@@ -126,7 +126,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 12.152331000152117
+      "latency_ms_median": 12.426396000137174
      },
      "equipe_paraphrase": {
       "n": 5,
@@ -138,21 +138,21 @@
       "mrr": 0.3,
       "answer_accuracy": 0.2,
       "false_refusal": 0.8,
-      "latency_ms_median": 8.97756900008062
+      "latency_ms_median": 9.278237999978955
      },
      "hors_corpus": {
       "n": 12,
       "n_answerable": 0,
       "n_out_of_scope": 12,
       "correct_refusal": 1.0,
-      "latency_ms_median": 4.9003455000047325
+      "latency_ms_median": 4.94746050003414
      },
      "hors_corpus_v2": {
       "n": 18,
       "n_answerable": 0,
       "n_out_of_scope": 18,
       "correct_refusal": 0.8333333333333334,
-      "latency_ms_median": 4.901885000094808
+      "latency_ms_median": 4.931538499931776
      },
      "joueur": {
       "n": 7,
@@ -164,7 +164,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 13.07182899995496
+      "latency_ms_median": 14.153906000046845
      },
      "joueur_argot": {
       "n": 8,
@@ -176,7 +176,7 @@
       "mrr": 0.4375,
       "answer_accuracy": 0.0,
       "false_refusal": 1.0,
-      "latency_ms_median": 9.532837500046298
+      "latency_ms_median": 9.971547000077408
      },
      "joueur_xg": {
       "n": 4,
@@ -188,7 +188,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 12.671656000065923
+      "latency_ms_median": 13.466795499994078
      },
      "paraphrase": {
       "n": 6,
@@ -200,7 +200,7 @@
       "mrr": 0.513888888888889,
       "answer_accuracy": 0.0,
       "false_refusal": 0.5,
-      "latency_ms_median": 11.983224499999778
+      "latency_ms_median": 12.481708499876731
      },
      "sans_accent": {
       "n": 6,
@@ -212,7 +212,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 10.88548199993511
+      "latency_ms_median": 11.322314499921049
      },
      "score": {
       "n": 8,
@@ -224,7 +224,7 @@
       "mrr": 0.875,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 15.608610500066789
+      "latency_ms_median": 16.420354000047155
      },
      "score_paraphrase": {
       "n": 8,
@@ -236,7 +236,7 @@
       "mrr": 0.625,
       "answer_accuracy": 0.125,
       "false_refusal": 0.375,
-      "latency_ms_median": 11.717517500073882
+      "latency_ms_median": 12.236879499937459
      },
      "temporel": {
       "n": 10,
@@ -248,7 +248,7 @@
       "mrr": 0.5583333333333333,
       "answer_accuracy": 0.6,
       "false_refusal": 0.3,
-      "latency_ms_median": 11.411764499939636
+      "latency_ms_median": 11.869010999930651
      },
      "vainqueur": {
       "n": 2,
@@ -260,7 +260,7 @@
       "mrr": 0.5,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 10.235321499976635
+      "latency_ms_median": 10.337915000036446
      },
      "xg": {
       "n": 6,
@@ -272,7 +272,7 @@
       "mrr": 0.3055555555555555,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 15.349411499983034
+      "latency_ms_median": 15.873425499989935
      },
      "xg_paraphrase": {
       "n": 5,
@@ -284,7 +284,7 @@
       "mrr": 0.11666666666666665,
       "answer_accuracy": 0.0,
       "false_refusal": 1.0,
-      "latency_ms_median": 9.842303999903379
+      "latency_ms_median": 10.20385499987242
      }
     },
     "failures": [
@@ -297,7 +297,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 15.494917000069108
+      "ms": 15.867747999891435
      },
      {
       "id": "q046",
@@ -308,7 +308,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 14.122509000117134
+      "ms": 13.956701000097382
      },
      {
       "id": "q047",
@@ -319,7 +319,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.544663000018772
+      "ms": 10.6973829999788
      },
      {
       "id": "q048",
@@ -330,7 +330,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Hugo Ekitike a délivré 4 passes décisives en Ligue 1 2022/2023. Hugo Ekitike totalise 2,44 xG en Ligue 1 2022/2023, pour 19 tirs.",
-      "ms": 11.562831999981427
+      "ms": 11.989240999810136
      },
      {
       "id": "q049",
@@ -341,7 +341,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Vincent Aboubakar a délivré 1 passe décisive en Coupe du monde 2022. Vincent Aboubakar totalise 0,53 xG en Coupe du monde 2022, pour 6 tirs.",
-      "ms": 12.40361700001813
+      "ms": 12.974175999943327
      },
      {
       "id": "q050",
@@ -352,7 +352,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Lionel Messi a délivré 14 passes décisives en Ligue 1 2022/2023. Lionel Messi totalise 13,87 xG en Ligue 1 2022/2023, pour 129 tirs.",
-      "ms": 11.287215000038486
+      "ms": 11.897317999910229
      },
      {
       "id": "v2q063",
@@ -363,7 +363,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 12.763821000135067
+      "ms": 12.573727000017243
      },
      {
       "id": "v2q064",
@@ -374,7 +374,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "AS Monaco : 0,69 xG, 13 tirs dont 3 cadrés. Paris Saint-Germain : 1,46 xG, 9 tirs dont 2 cadrés.",
-      "ms": 12.014987999918958
+      "ms": 12.361223999960202
      },
      {
       "id": "v2q065",
@@ -385,7 +385,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 11.589250000042739
+      "ms": 12.112534999914715
      },
      {
       "id": "v2q066",
@@ -396,7 +396,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data). Stade de Reims : 1,91 xG, 17 tirs dont 5 cadrés.",
-      "ms": 13.449553000100423
+      "ms": 14.549148000014611
      },
      {
       "id": "v2q067",
@@ -407,7 +407,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.20386099985626
+      "ms": 8.64466000007269
      },
      {
       "id": "v2q069",
@@ -418,7 +418,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "À la mi-temps du match Portugal - Slovénie, le score était de 0 - 0. 117e : Rúben Neves remplace Pepe (Portugal).",
-      "ms": 9.721826000031797
+      "ms": 9.913193999864234
      },
      {
       "id": "v2q070",
@@ -429,7 +429,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data).",
-      "ms": 11.415596999995614
+      "ms": 11.844598999914524
      },
      {
       "id": "v2q071",
@@ -440,7 +440,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Le Canada a perdu 3 matchs en Coupe du monde 2022 : contre la Belgique (Belgique 1 - 0 Canada), contre la Croatie (Croatie 4 - 1 Canada), contre le Maroc (Canada 1 - 2 Maroc).",
-      "ms": 11.92493899998226
+      "ms": 12.044223999964743
      },
      {
       "id": "v2q073",
@@ -451,7 +451,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.555467000131102
+      "ms": 10.646712000152547
      },
      {
       "id": "v2q074",
@@ -462,7 +462,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.762725999938993
+      "ms": 10.664819000112402
      },
      {
       "id": "v2q075",
@@ -473,7 +473,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "À la mi-temps du match Paris Saint-Germain - Nice, le score était de 1 - 0. Score final du match Paris Saint-Germain - Nice : Paris Saint-Germain 2 - 1 Nice.",
-      "ms": 15.059759999985545
+      "ms": 15.686971999912203
      },
      {
       "id": "v2q076",
@@ -484,7 +484,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Détail des buts de Neymar en Ligue 1 2021/2022 : contre Lyon à la 66e minute (penalty) (Championnat, journée 6, 19 septembre 2021) ; contre Nantes à la 47e minute (Championnat, journée 25, 19 février ",
-      "ms": 12.172018000001117
+      "ms": 12.163529000190465
      },
      {
       "id": "v2q077",
@@ -495,7 +495,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 7.997846000080244
+      "ms": 8.639535999918735
      },
      {
       "id": "v2q078",
@@ -506,7 +506,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.436894000145912
+      "ms": 9.826077000070654
      },
      {
       "id": "v2q079",
@@ -517,7 +517,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.928373000069769
+      "ms": 11.636233999979595
      },
      {
       "id": "v2q080",
@@ -528,7 +528,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.628780999946684
+      "ms": 10.181077999959598
      },
      {
       "id": "v2q081",
@@ -539,7 +539,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 7.944285999883505
+      "ms": 8.303425999883984
      },
      {
       "id": "v2q082",
@@ -550,7 +550,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.340435999978581
+      "ms": 10.787550000031843
      },
      {
       "id": "v2q083",
@@ -561,7 +561,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.80857600006857
+      "ms": 10.11701700008416
      },
      {
       "id": "v2q084",
@@ -572,7 +572,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 6.830013999888251
+      "ms": 7.315337000136424
      },
      {
       "id": "v2q091",
@@ -583,7 +583,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 11.22559700002057
+      "ms": 11.562385999923208
      },
      {
       "id": "v2q092",
@@ -594,7 +594,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.865748000014719
+      "ms": 10.953050999887637
      },
      {
       "id": "v2q093",
@@ -605,7 +605,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.663371000011466
+      "ms": 9.17340800015154
      },
      {
       "id": "v2q094",
@@ -616,7 +616,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.842303999903379
+      "ms": 10.20385499987242
      },
      {
       "id": "v2q095",
@@ -627,7 +627,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.338157999991381
+      "ms": 9.51615100007075
      },
      {
       "id": "v2q097",
@@ -638,7 +638,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 7.322186999999758
+      "ms": 7.633354000063264
      },
      {
       "id": "v2q098",
@@ -649,7 +649,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 7.803554000020085
+      "ms": 7.861295999873619
      },
      {
       "id": "v2q099",
@@ -660,7 +660,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.999058999914268
+      "ms": 10.735562000036225
      },
      {
       "id": "v2q100",
@@ -671,7 +671,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.667872000112766
+      "ms": 10.850334999986444
      },
      {
       "id": "v2q102",
@@ -682,7 +682,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Les données ouvertes StatsBomb de la Ligue 1 2022/2023 ne contiennent que les matchs du PSG. Les données ouvertes StatsBomb de la Ligue 1 2022/2023 contiennent 32 matchs, uniquement ceux du PSG.",
-      "ms": 10.359859000118377
+      "ms": 10.600153000041246
      },
      {
       "id": "v2q104",
@@ -693,7 +693,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.017971000072066
+      "ms": 8.116533000020354
      },
      {
       "id": "v2q105",
@@ -704,7 +704,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.261264999873674
+      "ms": 8.488152999916565
      },
      {
       "id": "v2q109",
@@ -715,7 +715,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 11.833244999934323
+      "ms": 12.154079999845635
      },
      {
       "id": "v2q115",
@@ -726,7 +726,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Saint-Étienne : 0,53 xG, 8 tirs dont 4 cadrés. Paris Saint-Germain : 2,92 xG, 15 tirs dont 8 cadrés.",
-      "ms": 13.965151999855152
+      "ms": 14.252836999958163
      },
      {
       "id": "v2q116",
@@ -737,7 +737,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.996138999871619
+      "ms": 10.505878999993001
      },
      {
       "id": "v2q117",
@@ -748,7 +748,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.912964999988617
+      "ms": 11.347222000040347
      },
      {
       "id": "v2q118",
@@ -759,7 +759,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 12.498851000145805
+      "ms": 12.264110000160144
      },
      {
       "id": "v2q119",
@@ -770,7 +770,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 12.931652000133909
+      "ms": 12.875705999931597
      },
      {
       "id": "v2q120",
@@ -781,7 +781,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.854309000023932
+      "ms": 11.101248999921154
      },
      {
       "id": "v2q121",
@@ -792,7 +792,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.243063999951119
+      "ms": 10.843319999821688
      },
      {
       "id": "v2q122",
@@ -803,7 +803,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.84196899980816
+      "ms": 9.969720999833953
      },
      {
       "id": "v2q123",
@@ -814,7 +814,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 13.14192700010608
+      "ms": 12.942268999950102
      },
      {
       "id": "v2q125",
@@ -825,7 +825,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.093876000155433
+      "ms": 10.148367000056169
      },
      {
       "id": "v2q126",
@@ -836,7 +836,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.463892999950986
+      "ms": 10.144526000203768
      },
      {
       "id": "v2q127",
@@ -847,7 +847,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.85166099988055
+      "ms": 9.246422999922288
      },
      {
       "id": "v2q128",
@@ -858,7 +858,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.502857999928892
+      "ms": 8.709443000043393
      },
      {
       "id": "v2q129",
@@ -869,7 +869,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Kylian Mbappé a marqué 22 buts en Ligue 1 2021/2022, dont 3 sur penalty (hors tirs au but). Kylian Mbappé a marqué 27 buts en Ligue 1 2022/2023, dont 2 sur penalty (hors tirs au but).",
-      "ms": 6.6205900000113616
+      "ms": 6.945782999991934
      },
      {
       "id": "v2q135",
@@ -880,7 +880,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Le match Paris Saint-Germain - Troyes s'est joué le 8 mai 2022 (2022-05-08) au stade Parc des Princes  (France), en Ligue 1 2021/2022, Championnat, journée 36. Le match Paris Saint-Germain - Lyon s'es",
-      "ms": 4.647558000215213
+      "ms": 4.760625000017171
      },
      {
       "id": "v2q137",
@@ -891,7 +891,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Kylian Mbappé a marqué 27 buts en Ligue 1 2022/2023, dont 2 sur penalty (hors tirs au but). Kylian Mbappé a converti 27 de ses 128 tirs en Ligue 1 2022/2023 (21 % de réussite), pour un écart buts - xG",
-      "ms": 7.014728000058312
+      "ms": 7.094015000120635
      }
     ]
    },
@@ -907,7 +907,7 @@
      "answer_accuracy": 1.0,
      "false_refusal": 0.0,
      "correct_refusal": 1.0,
-     "latency_ms_median": 6.323248500052614
+     "latency_ms_median": 6.349409999984346
     },
     "v1": {
      "n": 62,
@@ -920,7 +920,7 @@
      "answer_accuracy": 1.0,
      "false_refusal": 0.0,
      "correct_refusal": 1.0,
-     "latency_ms_median": 6.517994500086388
+     "latency_ms_median": 6.474279999906685
     },
     "v2": {
      "n": 84,
@@ -933,7 +933,7 @@
      "answer_accuracy": 1.0,
      "false_refusal": 0.0,
      "correct_refusal": 1.0,
-     "latency_ms_median": 6.267730499985191
+     "latency_ms_median": 6.226151499959087
     },
     "by_category": {
      "buteur": {
@@ -946,7 +946,7 @@
       "mrr": 0.3333333333333333,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 6.668195999964155
+      "latency_ms_median": 6.592343000193068
      },
      "buteur_paraphrase": {
       "n": 6,
@@ -958,7 +958,7 @@
       "mrr": 0.325,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 6.621146999918892
+      "latency_ms_median": 6.824918999996044
      },
      "comparaison": {
       "n": 8,
@@ -970,7 +970,7 @@
       "mrr": 0.625,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 12.662583500059554
+      "latency_ms_median": 12.754298999993807
      },
      "competition": {
       "n": 4,
@@ -982,7 +982,7 @@
       "mrr": 0.75,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 5.246640499990463
+      "latency_ms_median": 5.189247500084093
      },
      "date": {
       "n": 5,
@@ -994,7 +994,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 6.625962000043728
+      "latency_ms_median": 6.618926000101055
      },
      "deroule": {
       "n": 6,
@@ -1006,7 +1006,7 @@
       "mrr": 0.9166666666666666,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 7.563621000031162
+      "latency_ms_median": 7.344049499920402
      },
      "equipe": {
       "n": 5,
@@ -1018,7 +1018,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 5.286202000206686
+      "latency_ms_median": 5.055725000147504
      },
      "equipe_paraphrase": {
       "n": 5,
@@ -1030,21 +1030,21 @@
       "mrr": 0.7,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 5.772950999926252
+      "latency_ms_median": 5.308442999876206
      },
      "hors_corpus": {
       "n": 12,
       "n_answerable": 0,
       "n_out_of_scope": 12,
       "correct_refusal": 1.0,
-      "latency_ms_median": 0.42698499999005435
+      "latency_ms_median": 0.44116099991242663
      },
      "hors_corpus_v2": {
       "n": 18,
       "n_answerable": 0,
       "n_out_of_scope": 18,
       "correct_refusal": 1.0,
-      "latency_ms_median": 0.43352649993266823
+      "latency_ms_median": 0.42459750000034546
      },
      "joueur": {
       "n": 7,
@@ -1056,7 +1056,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 6.551323999929082
+      "latency_ms_median": 6.715578000012101
      },
      "joueur_argot": {
       "n": 8,
@@ -1068,7 +1068,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 6.945050000012998
+      "latency_ms_median": 6.942517499965106
      },
      "joueur_xg": {
       "n": 4,
@@ -1080,7 +1080,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 6.62233099990317
+      "latency_ms_median": 6.615030999910232
      },
      "paraphrase": {
       "n": 6,
@@ -1092,7 +1092,7 @@
       "mrr": 0.9166666666666666,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 6.694408999919688
+      "latency_ms_median": 6.628322499864225
      },
      "sans_accent": {
       "n": 6,
@@ -1104,7 +1104,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 5.638213999986874
+      "latency_ms_median": 5.68453849996331
      },
      "score": {
       "n": 8,
@@ -1116,7 +1116,7 @@
       "mrr": 0.875,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 7.303488000047764
+      "latency_ms_median": 7.468028000062077
      },
      "score_paraphrase": {
       "n": 8,
@@ -1128,7 +1128,7 @@
       "mrr": 0.9166666666666666,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 7.040594500040243
+      "latency_ms_median": 7.075544000031186
      },
      "temporel": {
       "n": 10,
@@ -1140,7 +1140,7 @@
       "mrr": 0.95,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 7.515865999948801
+      "latency_ms_median": 7.116268499999023
      },
      "vainqueur": {
       "n": 2,
@@ -1152,7 +1152,7 @@
       "mrr": 0.5,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 4.576320999944983
+      "latency_ms_median": 4.426519500043469
      },
      "xg": {
       "n": 6,
@@ -1164,7 +1164,7 @@
       "mrr": 0.3333333333333333,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 6.61195600002884
+      "latency_ms_median": 6.605165500104704
      },
      "xg_paraphrase": {
       "n": 5,
@@ -1176,7 +1176,7 @@
       "mrr": 0.7333333333333333,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 5.867661000138469
+      "latency_ms_median": 6.143235000081404
      }
     },
     "failures": []
@@ -1199,7 +1199,7 @@
      "answer_accuracy": 0.2727272727272727,
      "false_refusal": 0.5757575757575758,
      "correct_refusal": 0.8333333333333334,
-     "latency_ms_median": 9.379434499919626
+     "latency_ms_median": 9.9855700000262
     },
     "v1": {
      "n": 0,
@@ -1218,7 +1218,7 @@
      "answer_accuracy": 0.2727272727272727,
      "false_refusal": 0.5757575757575758,
      "correct_refusal": 0.8333333333333334,
-     "latency_ms_median": 9.379434499919626
+     "latency_ms_median": 9.9855700000262
     },
     "by_category": {
      "buteur_paraphrase": {
@@ -1231,7 +1231,7 @@
       "mrr": 0.03333333333333333,
       "answer_accuracy": 0.0,
       "false_refusal": 0.6666666666666666,
-      "latency_ms_median": 9.7185189999891
+      "latency_ms_median": 9.89962450000803
      },
      "comparaison": {
       "n": 8,
@@ -1243,7 +1243,7 @@
       "mrr": 0.3541666666666667,
       "answer_accuracy": 0.25,
       "false_refusal": 0.625,
-      "latency_ms_median": 10.857302999966123
+      "latency_ms_median": 11.307041000009121
      },
      "competition": {
       "n": 4,
@@ -1255,7 +1255,7 @@
       "mrr": 0.625,
       "answer_accuracy": 0.0,
       "false_refusal": 1.0,
-      "latency_ms_median": 8.470031999991079
+      "latency_ms_median": 9.12900300011188
      },
      "deroule": {
       "n": 6,
@@ -1267,7 +1267,7 @@
       "mrr": 0.75,
       "answer_accuracy": 0.6666666666666666,
       "false_refusal": 0.3333333333333333,
-      "latency_ms_median": 11.104977500053792
+      "latency_ms_median": 11.387919999947371
      },
      "equipe_paraphrase": {
       "n": 5,
@@ -1279,14 +1279,14 @@
       "mrr": 0.4666666666666667,
       "answer_accuracy": 0.2,
       "false_refusal": 0.8,
-      "latency_ms_median": 9.20220199986943
+      "latency_ms_median": 9.79978000009396
      },
      "hors_corpus_v2": {
       "n": 12,
       "n_answerable": 0,
       "n_out_of_scope": 12,
       "correct_refusal": 0.8333333333333334,
-      "latency_ms_median": 4.478076000054898
+      "latency_ms_median": 4.531492499950218
      },
      "joueur_argot": {
       "n": 8,
@@ -1298,7 +1298,7 @@
       "mrr": 0.4166666666666667,
       "answer_accuracy": 0.0,
       "false_refusal": 1.0,
-      "latency_ms_median": 8.841677500072365
+      "latency_ms_median": 9.021480499882273
      },
      "sans_accent": {
       "n": 6,
@@ -1310,7 +1310,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 11.226719499973115
+      "latency_ms_median": 11.383247500020843
      },
      "score_paraphrase": {
       "n": 8,
@@ -1322,7 +1322,7 @@
       "mrr": 0.625,
       "answer_accuracy": 0.0,
       "false_refusal": 0.375,
-      "latency_ms_median": 10.144446000026619
+      "latency_ms_median": 13.336240499938867
      },
      "temporel": {
       "n": 10,
@@ -1334,7 +1334,7 @@
       "mrr": 0.495,
       "answer_accuracy": 0.5,
       "false_refusal": 0.4,
-      "latency_ms_median": 11.593306999998276
+      "latency_ms_median": 11.985614499963049
      },
      "xg_paraphrase": {
       "n": 5,
@@ -1346,7 +1346,7 @@
       "mrr": 0.2333333333333333,
       "answer_accuracy": 0.0,
       "false_refusal": 0.8,
-      "latency_ms_median": 9.527916000024561
+      "latency_ms_median": 10.465682000130982
      }
     },
     "failures": [
@@ -1359,7 +1359,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Saint-Étienne : 0,53 xG, 8 tirs dont 4 cadrés. Paris Saint-Germain : 2,92 xG, 15 tirs dont 8 cadrés.",
-      "ms": 13.660906000040995
+      "ms": 15.822163000166256
      },
      {
       "id": "ho002",
@@ -1370,7 +1370,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 11.288969999895926
+      "ms": 13.607856999897194
      },
      {
       "id": "ho003",
@@ -1381,7 +1381,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Nantes : 2,16 xG, 12 tirs dont 6 cadrés. Paris Saint-Germain : 1,70 xG, 14 tirs dont 7 cadrés.",
-      "ms": 11.689939999996568
+      "ms": 16.76811299989822
      },
      {
       "id": "ho004",
@@ -1392,7 +1392,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "À la mi-temps du match Stade de Reims - Paris Saint-Germain, le score était de 0 - 1. Stade de Reims : 0,57 xG, 11 tirs dont 4 cadrés.",
-      "ms": 10.759873000097286
+      "ms": 16.86293900002056
      },
      {
       "id": "ho005",
@@ -1403,7 +1403,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "17e : but de Ivan Schranz pour Slovaquie. 80e : but de Roman Yaremchuk pour Ukraine.",
-      "ms": 9.319440999888684
+      "ms": 13.06462399998054
      },
      {
       "id": "ho006",
@@ -1414,7 +1414,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "À la mi-temps du match Canada - Maroc, le score était de 1 - 2.",
-      "ms": 8.225713999991058
+      "ms": 9.435782999844378
      },
      {
       "id": "ho007",
@@ -1425,7 +1425,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.439427999950567
+      "ms": 9.651737000012872
      },
      {
       "id": "ho008",
@@ -1436,7 +1436,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.529018999955952
+      "ms": 10.293909999973039
      },
      {
       "id": "ho009",
@@ -1447,7 +1447,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.86505199991916
+      "ms": 9.41549699996358
      },
      {
       "id": "ho010",
@@ -1458,7 +1458,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.412308000013581
+      "ms": 10.358355000107622
      },
      {
       "id": "ho011",
@@ -1469,7 +1469,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "À la mi-temps du match Lorient - Paris Saint-Germain, le score était de 1 - 0. Score final du match Lorient - Paris Saint-Germain : Lorient 1 - 1 Paris Saint-Germain.",
-      "ms": 11.58235799994145
+      "ms": 12.433622000116884
      },
      {
       "id": "ho012",
@@ -1480,7 +1480,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.607092999909582
+      "ms": 9.321175999957632
      },
      {
       "id": "ho013",
@@ -1491,7 +1491,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Après un match nul et vierge, le Maroc l'a emporté aux tirs au but face à l'Espagne (3 - 0).",
-      "ms": 11.459159999958501
+      "ms": 11.507247000054122
      },
      {
       "id": "ho014",
@@ -1502,7 +1502,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.02472999996462
+      "ms": 9.44089399990844
      },
      {
       "id": "ho015",
@@ -1513,7 +1513,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.987866999859762
+      "ms": 8.802444000139076
      },
      {
       "id": "ho016",
@@ -1524,7 +1524,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.517898000036439
+      "ms": 8.905390999871088
      },
      {
       "id": "ho017",
@@ -1535,7 +1535,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 6.254048000073453
+      "ms": 6.30053300005784
      },
      {
       "id": "ho018",
@@ -1546,7 +1546,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.312818999887895
+      "ms": 9.753555999850505
      },
      {
       "id": "ho019",
@@ -1557,7 +1557,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.963513000026069
+      "ms": 9.137569999893458
      },
      {
       "id": "ho020",
@@ -1568,7 +1568,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.569658000169511
+      "ms": 9.608257000081721
      },
      {
       "id": "ho021",
@@ -1579,7 +1579,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.182819999954518
+      "ms": 10.931206999885035
      },
      {
       "id": "ho022",
@@ -1590,7 +1590,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.71984200011866
+      "ms": 8.520435000036741
      },
      {
       "id": "ho029",
@@ -1601,7 +1601,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Richarlison a marqué 3 buts en Coupe du monde 2022 (hors tirs au but). Richarlison a converti 3 de ses 8 tirs en Coupe du monde 2022 (38 % de réussite), pour un écart buts - xG de +1,38.",
-      "ms": 10.764747000166608
+      "ms": 11.8619579998267
      },
      {
       "id": "ho030",
@@ -1612,7 +1612,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.91307100002814
+      "ms": 10.942168999918067
      },
      {
       "id": "ho031",
@@ -1623,7 +1623,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.527916000024561
+      "ms": 10.465682000130982
      },
      {
       "id": "ho032",
@@ -1634,7 +1634,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.676045999891357
+      "ms": 9.632893000116383
      },
      {
       "id": "ho033",
@@ -1645,7 +1645,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.271213999909378
+      "ms": 9.886379000136003
      },
      {
       "id": "ho034",
@@ -1656,7 +1656,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.506268999984968
+      "ms": 9.79978000009396
      },
      {
       "id": "ho035",
@@ -1667,7 +1667,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.193902999892089
+      "ms": 8.41043500008709
      },
      {
       "id": "ho036",
@@ -1678,7 +1678,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.20220199986943
+      "ms": 10.014910000109012
      },
      {
       "id": "ho038",
@@ -1689,7 +1689,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.60454799994659
+      "ms": 10.83289899997908
      },
      {
       "id": "ho039",
@@ -1700,7 +1700,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "février 2023) ; contre Lille à la 87e minute (Championnat, journée 24, 19 février 2023) ; contre Marseille à la 25e minute (Championnat, journée 25, 26 février 2023) ; contre Marseille à la 55e minute",
-      "ms": 11.78336699990723
+      "ms": 11.960994999981267
      },
      {
       "id": "ho040",
@@ -1711,7 +1711,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.796550999908504
+      "ms": 10.662041000159661
      },
      {
       "id": "ho042",
@@ -1722,7 +1722,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 7.267749999982698
+      "ms": 7.507709000037721
      },
      {
       "id": "ho043",
@@ -1733,7 +1733,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 7.533662000014374
+      "ms": 7.80413999996199
      },
      {
       "id": "ho048",
@@ -1744,7 +1744,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 11.403247000089323
+      "ms": 12.01023399994483
      },
      {
       "id": "ho053",
@@ -1755,7 +1755,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.269040999924982
+      "ms": 9.956229999943389
      },
      {
       "id": "ho054",
@@ -1766,7 +1766,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.323248000077001
+      "ms": 10.471331999951872
      },
      {
       "id": "ho055",
@@ -1777,7 +1777,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.549451999850135
+      "ms": 10.923498000011023
      },
      {
       "id": "ho056",
@@ -1788,7 +1788,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 10.022013000025254
+      "ms": 10.737901000084094
      },
      {
       "id": "ho057",
@@ -1799,7 +1799,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 11.444186000062473
+      "ms": 12.230598999849462
      },
      {
       "id": "ho058",
@@ -1810,7 +1810,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Gonçalo Ramos a marqué pour Portugal à la 51e minute. Gonçalo Ramos a marqué 3 buts en Coupe du monde 2022 (hors tirs au but).",
-      "ms": 12.656268999990061
+      "ms": 13.590530000101353
      },
      {
       "id": "ho059",
@@ -1821,7 +1821,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.003423999956794
+      "ms": 9.866991000080816
      },
      {
       "id": "ho060",
@@ -1832,7 +1832,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.964514999888706
+      "ms": 9.545664000143006
      },
      {
       "id": "ho063",
@@ -1843,7 +1843,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.866524000040954
+      "ms": 9.535975000062535
      },
      {
       "id": "ho064",
@@ -1854,7 +1854,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 9.090597000067646
+      "ms": 9.802969000020312
      },
      {
       "id": "ho065",
@@ -1865,7 +1865,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 8.073539999941204
+      "ms": 8.722031000161223
      },
      {
       "id": "ho066",
@@ -1876,7 +1876,7 @@
       "status": "refused",
       "correct": false,
       "answer": "The documentation provided does not answer this question.",
-      "ms": 7.765167999878031
+      "ms": 7.876810999960071
      },
      {
       "id": "ho067",
@@ -1887,7 +1887,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Cristiano Ronaldo a marqué pour Portugal à la 65e minute, sur penalty. Bruno Fernandes a marqué pour Portugal à la 56e minute, passe décisive de Cristiano Ronaldo.",
-      "ms": 5.322371999909592
+      "ms": 5.597222999995211
      },
      {
       "id": "ho070",
@@ -1898,7 +1898,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Neymar a marqué 12 buts en Ligue 1 2022/2023, dont 2 sur penalty (hors tirs au but). Neymar a marqué 11 buts en Ligue 1 2021/2022, dont 3 sur penalty (hors tirs au but).",
-      "ms": 6.398923999995532
+      "ms": 6.690534999961528
      }
     ]
    },
@@ -1914,7 +1914,7 @@
      "answer_accuracy": 0.9848484848484849,
      "false_refusal": 0.0,
      "correct_refusal": 1.0,
-     "latency_ms_median": 6.376350499976979
+     "latency_ms_median": 6.4537575000258585
     },
     "v1": {
      "n": 0,
@@ -1933,7 +1933,7 @@
      "answer_accuracy": 0.9848484848484849,
      "false_refusal": 0.0,
      "correct_refusal": 1.0,
-     "latency_ms_median": 6.376350499976979
+     "latency_ms_median": 6.4537575000258585
     },
     "by_category": {
      "buteur_paraphrase": {
@@ -1946,7 +1946,7 @@
       "mrr": 0.4166666666666667,
       "answer_accuracy": 0.8333333333333334,
       "false_refusal": 0.0,
-      "latency_ms_median": 6.945565500018347
+      "latency_ms_median": 7.7843120000125055
      },
      "comparaison": {
       "n": 8,
@@ -1958,7 +1958,7 @@
       "mrr": 0.625,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 12.841523500014773
+      "latency_ms_median": 13.189480999926673
      },
      "competition": {
       "n": 4,
@@ -1970,7 +1970,7 @@
       "mrr": 0.75,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 5.219458499936991
+      "latency_ms_median": 5.1455479998594456
      },
      "deroule": {
       "n": 6,
@@ -1982,7 +1982,7 @@
       "mrr": 0.9166666666666666,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 7.60241800003314
+      "latency_ms_median": 7.407660000012584
      },
      "equipe_paraphrase": {
       "n": 5,
@@ -1994,14 +1994,14 @@
       "mrr": 0.9,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 5.246059999990393
+      "latency_ms_median": 5.504674000121668
      },
      "hors_corpus_v2": {
       "n": 12,
       "n_answerable": 0,
       "n_out_of_scope": 12,
       "correct_refusal": 1.0,
-      "latency_ms_median": 0.4431799999338182
+      "latency_ms_median": 0.4507119999743736
      },
      "joueur_argot": {
       "n": 8,
@@ -2013,7 +2013,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 6.302942500042263
+      "latency_ms_median": 6.472712999993746
      },
      "sans_accent": {
       "n": 6,
@@ -2025,7 +2025,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 6.483377999984441
+      "latency_ms_median": 6.582023500072864
      },
      "score_paraphrase": {
       "n": 8,
@@ -2037,7 +2037,7 @@
       "mrr": 1.0,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 6.983654000009665
+      "latency_ms_median": 6.868801999985408
      },
      "temporel": {
       "n": 10,
@@ -2049,7 +2049,7 @@
       "mrr": 0.95,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 6.582213499882528
+      "latency_ms_median": 6.7931749999843305
      },
      "xg_paraphrase": {
       "n": 5,
@@ -2061,7 +2061,7 @@
       "mrr": 0.7333333333333333,
       "answer_accuracy": 1.0,
       "false_refusal": 0.0,
-      "latency_ms_median": 6.062323000151082
+      "latency_ms_median": 6.361889999880077
      }
     },
     "failures": [
@@ -2074,7 +2074,7 @@
       "status": "grounded",
       "correct": false,
       "answer": "Aucun but n'a été marqué pendant le match Maroc - Croatie. Le premier but du match Croatie - Maroc a été marqué par Joško Gvardiol (Croatie) à la 7e minute.",
-      "ms": 6.870856999967145
+      "ms": 7.517104000044128
      }
     ]
    }
