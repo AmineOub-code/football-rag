@@ -1,0 +1,302 @@
+{
+  "retrieval": {
+    "bm25": {
+      "all": {
+        "n": 50,
+        "recall@1": 0.66,
+        "recall@3": 1.0,
+        "recall@5": 1.0,
+        "mrr": 0.82,
+        "ndcg@5": 0.8666603310000082
+      },
+      "by_type": {
+        "buteur": {
+          "n": 7,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        "date": {
+          "n": 5,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "equipe": {
+          "n": 5,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "joueur": {
+          "n": 7,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "joueur_xg": {
+          "n": 4,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "paraphrase": {
+          "n": 6,
+          "recall@1": 0.3333333333333333,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5833333333333334,
+          "ndcg@5": 0.6884882922619097
+        },
+        "score": {
+          "n": 8,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "vainqueur": {
+          "n": 2,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        "xg": {
+          "n": 6,
+          "recall@1": 0.3333333333333333,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.6666666666666666,
+          "ndcg@5": 0.7539531690476383
+        }
+      }
+    },
+    "dense": {
+      "all": {
+        "n": 50,
+        "recall@1": 0.56,
+        "recall@3": 0.82,
+        "recall@5": 0.9,
+        "mrr": 0.698,
+        "ndcg@5": 0.748887125326609
+      },
+      "by_type": {
+        "buteur": {
+          "n": 7,
+          "recall@1": 0.0,
+          "recall@3": 0.0,
+          "recall@5": 0.2857142857142857,
+          "mrr": 0.05714285714285715,
+          "ndcg@5": 0.11052937349558332
+        },
+        "date": {
+          "n": 5,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "equipe": {
+          "n": 5,
+          "recall@1": 0.2,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.6,
+          "ndcg@5": 0.704743802857166
+        },
+        "joueur": {
+          "n": 7,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "joueur_xg": {
+          "n": 4,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "paraphrase": {
+          "n": 6,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.75,
+          "ndcg@5": 0.8154648767857288
+        },
+        "score": {
+          "n": 8,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "vainqueur": {
+          "n": 2,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.3333333333333333,
+          "ndcg@5": 0.5
+        },
+        "xg": {
+          "n": 6,
+          "recall@1": 0.0,
+          "recall@3": 0.6666666666666666,
+          "recall@5": 1.0,
+          "mrr": 0.3888888888888889,
+          "ndcg@5": 0.5423570628101931
+        }
+      }
+    },
+    "hybrid": {
+      "all": {
+        "n": 50,
+        "recall@1": 0.68,
+        "recall@3": 0.94,
+        "recall@5": 0.98,
+        "mrr": 0.7913333333333334,
+        "ndcg@5": 0.8385670876465273
+      },
+      "by_type": {
+        "buteur": {
+          "n": 7,
+          "recall@1": 0.0,
+          "recall@3": 0.5714285714285714,
+          "recall@5": 0.8571428571428571,
+          "mrr": 0.24761904761904763,
+          "ndcg@5": 0.39624365920986904
+        },
+        "date": {
+          "n": 5,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "equipe": {
+          "n": 5,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "joueur": {
+          "n": 7,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "joueur_xg": {
+          "n": 4,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "paraphrase": {
+          "n": 6,
+          "recall@1": 0.5,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.6944444444444445,
+          "ndcg@5": 0.7718216255952429
+        },
+        "score": {
+          "n": 8,
+          "recall@1": 1.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 1.0,
+          "ndcg@5": 1.0
+        },
+        "vainqueur": {
+          "n": 2,
+          "recall@1": 0.0,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.5,
+          "ndcg@5": 0.6309297535714575
+        },
+        "xg": {
+          "n": 6,
+          "recall@1": 0.3333333333333333,
+          "recall@3": 1.0,
+          "recall@5": 1.0,
+          "mrr": 0.611111111111111,
+          "ndcg@5": 0.7103099178571526
+        }
+      }
+    }
+  },
+  "answers": {
+    "0.4": {
+      "answer_accuracy": 0.88,
+      "false_refusal_rate": 0.04,
+      "grounded_but_wrong_rate": 0.08,
+      "correct_refusal_rate": 0.5833333333333334,
+      "overall_accuracy": 0.8225806451612904,
+      "latency_ms_median": 12.363998500006801
+    },
+    "0.5": {
+      "answer_accuracy": 0.88,
+      "false_refusal_rate": 0.06,
+      "grounded_but_wrong_rate": 0.06,
+      "correct_refusal_rate": 1.0,
+      "overall_accuracy": 0.9032258064516129,
+      "latency_ms_median": 13.70277699993494
+    },
+    "0.6": {
+      "answer_accuracy": 0.84,
+      "false_refusal_rate": 0.1,
+      "grounded_but_wrong_rate": 0.06,
+      "correct_refusal_rate": 1.0,
+      "overall_accuracy": 0.8709677419354839,
+      "latency_ms_median": 12.955478000037601
+    },
+    "0.7": {
+      "answer_accuracy": 0.72,
+      "false_refusal_rate": 0.28,
+      "grounded_but_wrong_rate": 0.0,
+      "correct_refusal_rate": 1.0,
+      "overall_accuracy": 0.7741935483870968,
+      "latency_ms_median": 13.508643999955439
+    }
+  },
+  "per_type": {
+    "score": 1.0,
+    "buteur": 1.0,
+    "xg": 1.0,
+    "date": 1.0,
+    "joueur": 1.0,
+    "joueur_xg": 1.0,
+    "equipe": 1.0,
+    "vainqueur": 1.0,
+    "paraphrase": 0.0,
+    "hors_corpus": 1.0
+  }
+}

@@ -1,0 +1,12 @@
+# Optional: answers written by an LLM instead of the extractive baseline.
+# Any OpenAI-compatible server works (vLLM, Ollama, llama.cpp server, Mistral, OpenAI...).
+# grounded-rag still verifies that every quoted citation is found in its passage (numbers included),
+# gives the model one corrective retry, then abstains.
+#   ollama pull qwen2.5:7b-instruct && ollama serve
+#   football-rag -c configs/llm.yaml ask "Qui a marqué en finale de la Coupe du monde 2022 ?"
+llm:
+  kind: openai
+  model: qwen2.5:7b-instruct
+  base_url: http://localhost:11434/v1
+  api_key: EMPTY
+  temperature: 0.0

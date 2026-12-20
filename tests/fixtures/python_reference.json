@@ -1,0 +1,870 @@
+[
+ {
+  "id": "q001",
+  "question": "Quel est le score du match Portugal - Slovénie (Euro 2024) ?",
+  "type": "score",
+  "top": [
+   1511,
+   1512,
+   298,
+   1513,
+   1514
+  ],
+  "status": "grounded",
+  "answer": "Score final du match Portugal - Slovénie : Portugal 0 - 0 Slovénie, Portugal vainqueur aux tirs au but (3 - 0). Slovénie : 0,72 xG, 10 tirs dont 2 cadrés."
+ },
+ {
+  "id": "q002",
+  "question": "Quel est le score du match Lille - Paris Saint-Germain du 21 août 2022 ?",
+  "type": "score",
+  "top": [
+   842,
+   844,
+   845,
+   762,
+   722
+  ],
+  "status": "grounded",
+  "answer": "Score final du match Lille - Paris Saint-Germain : Lille 1 - 7 Paris Saint-Germain. Lille : 1,97 xG, 16 tirs dont 9 cadrés."
+ },
+ {
+  "id": "q003",
+  "question": "Quel est le score du match Saint-Étienne - Paris Saint-Germain du 28 novembre 2021 ?",
+  "type": "score",
+  "top": [
+   732,
+   734,
+   735,
+   777,
+   733
+  ],
+  "status": "grounded",
+  "answer": "Score final du match Saint-Étienne - Paris Saint-Germain : Saint-Étienne 1 - 3 Paris Saint-Germain. Saint-Étienne : 0,53 xG, 8 tirs dont 4 cadrés."
+ },
+ {
+  "id": "q004",
+  "question": "Quel est le score du match Corée du Sud - Ghana (Coupe du monde 2022) ?",
+  "type": "score",
+  "top": [
+   1049,
+   1051,
+   1052,
+   304,
+   1129
+  ],
+  "status": "grounded",
+  "answer": "Score final du match Corée du Sud - Ghana : Corée du Sud 2 - 3 Ghana. Ghana : 1,18 xG, 7 tirs dont 3 cadrés."
+ },
+ {
+  "id": "q005",
+  "question": "Quel est le score du match Pologne - Arabie saoudite (Coupe du monde 2022) ?",
+  "type": "score",
+  "top": [
+   1004,
+   262,
+   916,
+   1006,
+   1084
+  ],
+  "status": "grounded",
+  "answer": "Score final du match Pologne - Arabie saoudite : Pologne 2 - 0 Arabie saoudite. Pologne : 1,73 xG, 9 tirs dont 3 cadrés."
+ },
+ {
+  "id": "q006",
+  "question": "Quel est le score du match Pays-Bas - Équateur (Coupe du monde 2022) ?",
+  "type": "score",
+  "top": [
+   979,
+   981,
+   980,
+   982,
+   199
+  ],
+  "status": "grounded",
+  "answer": "Score final du match Pays-Bas - Équateur : Pays-Bas 1 - 1 Équateur. Pays-Bas : 0,10 xG, 2 tirs dont 1 cadré."
+ },
+ {
+  "id": "q007",
+  "question": "Quel est le score du match Paris Saint-Germain - Marseille du 16 octobre 2022 ?",
+  "type": "score",
+  "top": [
+   877,
+   717,
+   879,
+   880,
+   878
+  ],
+  "status": "grounded",
+  "answer": "Score final du match Paris Saint-Germain - Marseille : Paris Saint-Germain 1 - 0 Marseille. Marseille : 1,21 xG, 20 tirs dont 7 cadrés."
+ },
+ {
+  "id": "q008",
+  "question": "Quel est le score du match Clermont Foot - Paris Saint-Germain du 6 août 2022 ?",
+  "type": "score",
+  "top": [
+   832,
+   1301,
+   797,
+   835,
+   834
+  ],
+  "status": "grounded",
+  "answer": "Score final du match Clermont Foot - Paris Saint-Germain : Clermont Foot 0 - 5 Paris Saint-Germain. Clermont Foot : 0,26 xG, 7 tirs dont 1 cadré."
+ },
+ {
+  "id": "q009",
+  "question": "Qui a marqué pour Serbie dans le match Slovénie - Serbie (Euro 2024) ?",
+  "type": "buteur",
+  "top": [
+   1386,
+   1387,
+   1388,
+   1389,
+   294
+  ],
+  "status": "grounded",
+  "answer": "Luka Jović a marqué pour Serbie à la 95e minute, passe décisive de Ivan Ilić. Žan Karničnik a marqué pour Slovénie à la 69e minute, passe décisive de Timi Elšnik."
+ },
+ {
+  "id": "q010",
+  "question": "Qui a marqué pour Allemagne dans le match Suisse - Allemagne (Euro 2024) ?",
+  "type": "buteur",
+  "top": [
+   1431,
+   1432,
+   1433,
+   1434,
+   324
+  ],
+  "status": "grounded",
+  "answer": "Dan Ndoye a marqué pour Suisse à la 28e minute, passe décisive de Remo Freuler. Niclas Füllkrug a marqué pour Allemagne à la 92e minute, passe décisive de David Raum."
+ },
+ {
+  "id": "q011",
+  "question": "Qui a marqué pour Angers dans le match Angers - Paris Saint-Germain du 21 avril 2023 ?",
+  "type": "buteur",
+  "top": [
+   1277,
+   1278,
+   1279,
+   1214,
+   219
+  ],
+  "status": "grounded",
+  "answer": "Kylian Mbappé a marqué pour Paris Saint-Germain à la 26e minute. Sada Thioub a marqué pour Angers à la 87e minute, passe décisive de Abdallah Sima."
+ },
+ {
+  "id": "q012",
+  "question": "Qui a marqué pour Saint-Étienne dans le match Paris Saint-Germain - Saint-Étienne du 26 février 2022 ?",
+  "type": "buteur",
+  "top": [
+   777,
+   778,
+   779,
+   780,
+   781
+  ],
+  "status": "grounded",
+  "answer": "Denis Bouanga a marqué pour Saint-Étienne à la 16e minute. Kylian Mbappé a marqué pour Paris Saint-Germain à la 47e minute, passe décisive de Lionel Messi."
+ },
+ {
+  "id": "q013",
+  "question": "Qui a marqué pour Albanie dans le match Italie - Albanie (Euro 2024) ?",
+  "type": "buteur",
+  "top": [
+   1316,
+   1317,
+   1318,
+   1319,
+   19
+  ],
+  "status": "grounded",
+  "answer": "Nedim Bajrami a marqué pour Albanie à la 1e minute. Nicolò Barella a marqué pour Italie à la 16e minute."
+ },
+ {
+  "id": "q014",
+  "question": "Qui a marqué pour Corée du Sud dans le match Brésil - Corée du Sud (Coupe du monde 2022) ?",
+  "type": "buteur",
+  "top": [
+   1154,
+   1155,
+   1156,
+   1157,
+   304
+  ],
+  "status": "grounded",
+  "answer": "Vinícius Júnior a marqué pour Brésil à la 7e minute. Paik Seung-Ho a marqué pour Corée du Sud à la 76e minute."
+ },
+ {
+  "id": "q015",
+  "question": "Qui a marqué pour Lens dans le match Lens - Paris Saint-Germain du 4 décembre 2021 ?",
+  "type": "buteur",
+  "top": [
+   742,
+   743,
+   744,
+   745,
+   807
+  ],
+  "status": "grounded",
+  "answer": "Seko Fofana a marqué pour Lens à la 62e minute, passe décisive de Cheick Doucouré. Georginio Wijnaldum a marqué pour Paris Saint-Germain à la 92e minute, passe décisive de Kylian Mbappé."
+ },
+ {
+  "id": "q016",
+  "question": "Combien d'xG pour Paris Saint-Germain dans le match Paris Saint-Germain - Nice du 1er décembre 2021 ?",
+  "type": "xg",
+  "top": [
+   737,
+   739,
+   738,
+   740,
+   872
+  ],
+  "status": "grounded",
+  "answer": "Nice : 0,90 xG, 4 tirs dont 2 cadrés. Paris Saint-Germain : 1,79 xG, 22 tirs dont 5 cadrés."
+ },
+ {
+  "id": "q017",
+  "question": "Combien d'xG pour Paris Saint-Germain dans le match Paris Saint-Germain - Troyes du 8 mai 2022 ?",
+  "type": "xg",
+  "top": [
+   817,
+   819,
+   820,
+   818,
+   887
+  ],
+  "status": "grounded",
+  "answer": "Troyes : 1,32 xG, 10 tirs dont 3 cadrés. Paris Saint-Germain : 2,22 xG, 17 tirs dont 6 cadrés."
+ },
+ {
+  "id": "q018",
+  "question": "Combien d'xG pour États-Unis dans le match Angleterre - États-Unis (Coupe du monde 2022) ?",
+  "type": "xg",
+  "top": [
+   975,
+   977,
+   349,
+   976,
+   352
+  ],
+  "status": "grounded",
+  "answer": "États-Unis : 0,51 xG, 10 tirs dont 1 cadré. Angleterre : 0,46 xG, 8 tirs dont 3 cadrés."
+ },
+ {
+  "id": "q019",
+  "question": "Combien d'xG pour France dans le match France - Danemark (Coupe du monde 2022) ?",
+  "type": "xg",
+  "top": [
+   1001,
+   999,
+   94,
+   1002,
+   97
+  ],
+  "status": "grounded",
+  "answer": "France : 1,93 xG, 21 tirs dont 6 cadrés. Danemark : 0,89 xG, 10 tirs dont 2 cadrés."
+ },
+ {
+  "id": "q020",
+  "question": "Combien d'xG pour Slovaquie dans le match Belgique - Slovaquie (Euro 2024) ?",
+  "type": "xg",
+  "top": [
+   1346,
+   1348,
+   1347,
+   289,
+   1349
+  ],
+  "status": "grounded",
+  "answer": "Belgique : 1,75 xG, 16 tirs dont 5 cadrés. Slovaquie : 0,71 xG, 10 tirs dont 4 cadrés."
+ },
+ {
+  "id": "q021",
+  "question": "Combien d'xG pour Roumanie dans le match Slovaquie - Roumanie (Euro 2024) ?",
+  "type": "xg",
+  "top": [
+   1478,
+   1476,
+   1479,
+   1477,
+   253
+  ],
+  "status": "grounded",
+  "answer": "Roumanie : 1,12 xG, 9 tirs dont 5 cadrés. Slovaquie : 0,84 xG, 13 tirs dont 4 cadrés."
+ },
+ {
+  "id": "q022",
+  "question": "À quelle date s'est joué le match Espagne - Géorgie en Euro 2024 ?",
+  "type": "date",
+  "top": [
+   1501,
+   1504,
+   1503,
+   134,
+   139
+  ],
+  "status": "grounded",
+  "answer": "Le match Espagne - Géorgie s'est joué le 30 juin 2024 (2024-06-30) au stade RheinEnergieStadion (Germany), en Euro 2024, Huitièmes de finale. Géorgie : 0,11 xG, 4 tirs dont 0 cadré."
+ },
+ {
+  "id": "q023",
+  "question": "À quelle date s'est joué le match Pays-Bas - Turquie en Euro 2024 ?",
+  "type": "date",
+  "top": [
+   1541,
+   1543,
+   1544,
+   200,
+   205
+  ],
+  "status": "grounded",
+  "answer": "Le match Pays-Bas - Turquie s'est joué le 6 juillet 2024 (2024-07-06) au stade Olympiastadion Berlin (Germany), en Euro 2024, Quarts de finale. Turquie : 1,18 xG, 15 tirs dont 4 cadrés."
+ },
+ {
+  "id": "q024",
+  "question": "À quelle date s'est joué le match Qatar - Équateur en Coupe du monde 2022 ?",
+  "type": "date",
+  "top": [
+   896,
+   1054,
+   979,
+   898,
+   104
+  ],
+  "status": "grounded",
+  "answer": "Le match Qatar - Équateur s'est joué le 20 novembre 2022 (2022-11-20) au stade Al Bayt Stadium (Qatar), en Coupe du monde 2022, Phase de groupes, groupe A. Le match Équateur - Sénégal s'est joué le 29 novembre 2022 (2022-11-29) au stade Sheikh Khalifa International Stadium (Qatar), en Coupe du monde 2022, Phase de groupes, groupe A."
+ },
+ {
+  "id": "q025",
+  "question": "À quelle date s'est joué le match République tchèque - Turquie en Euro 2024 ?",
+  "type": "date",
+  "top": [
+   1466,
+   91,
+   1468,
+   86,
+   1469
+  ],
+  "status": "grounded",
+  "answer": "Le match République tchèque - Turquie s'est joué le 26 juin 2024 (2024-06-26) au stade Volksparkstadion (Germany), en Euro 2024, Phase de groupes. Turquie : 1,22 xG, 18 tirs dont 5 cadrés."
+ },
+ {
+  "id": "q026",
+  "question": "À quelle date s'est joué le match France - Danemark en Coupe du monde 2022 ?",
+  "type": "date",
+  "top": [
+   999,
+   92,
+   1002,
+   1001,
+   97
+  ],
+  "status": "grounded",
+  "answer": "Le match France - Danemark s'est joué le 26 novembre 2022 (2022-11-26) au stade Stadium 974 (Qatar), en Coupe du monde 2022, Phase de groupes, groupe D."
+ },
+ {
+  "id": "q027",
+  "question": "Combien de buts Harry Kane a-t-il marqués en Euro 2024 ?",
+  "type": "joueur",
+  "top": [
+   496,
+   491,
+   498,
+   497,
+   495
+  ],
+  "status": "grounded",
+  "answer": "Harry Kane a marqué 3 buts en Euro 2024, dont 1 sur penalty (hors tirs au but). Harry Kane a marqué 2 buts en Coupe du monde 2022, dont 1 sur penalty (hors tirs au but)."
+ },
+ {
+  "id": "q028",
+  "question": "Combien de buts Niclas Füllkrug a-t-il marqués en Coupe du monde 2022 ?",
+  "type": "joueur",
+  "top": [
+   623,
+   628,
+   625,
+   624,
+   622
+  ],
+  "status": "grounded",
+  "answer": "Niclas Füllkrug a marqué 2 buts en Coupe du monde 2022 (hors tirs au but). Niclas Füllkrug a marqué 2 buts en Euro 2024 (hors tirs au but)."
+ },
+ {
+  "id": "q029",
+  "question": "Combien de buts Cho Kyu-Sung a-t-il marqués en Coupe du monde 2022 ?",
+  "type": "joueur",
+  "top": [
+   416,
+   417,
+   418,
+   415,
+   419
+  ],
+  "status": "grounded",
+  "answer": "Cho Kyu-Sung a marqué 2 buts en Coupe du monde 2022 (hors tirs au but). But contre Ghana à la 61e minute, Phase de groupes, le 28 novembre 2022."
+ },
+ {
+  "id": "q030",
+  "question": "Combien de buts Sergio Ramos a-t-il marqués en Ligue 1 2022/2023 ?",
+  "type": "joueur",
+  "top": [
+   683,
+   685,
+   684,
+   682,
+   686
+  ],
+  "status": "grounded",
+  "answer": "Sergio Ramos a marqué 2 buts en Ligue 1 2022/2023 (hors tirs au but). But contre Nice à la 76e minute, Championnat, journée 30, le 8 avril 2023."
+ },
+ {
+  "id": "q031",
+  "question": "Combien de buts Carlos Soler a-t-il marqués en Ligue 1 2022/2023 ?",
+  "type": "joueur",
+  "top": [
+   411,
+   412,
+   413,
+   410,
+   217
+  ],
+  "status": "grounded",
+  "answer": "Carlos Soler a marqué 3 buts en Ligue 1 2022/2023 (hors tirs au but). Meilleurs buteurs de Paris Saint-Germain en Ligue 1 2022/2023 : Kylian Mbappé (27 buts), Lionel Messi (16 buts), Neymar (12 buts), Achraf Hakimi (5 buts), Carlos Soler (3 buts)."
+ },
+ {
+  "id": "q032",
+  "question": "Combien de buts Jude Bellingham a-t-il marqués en Euro 2024 ?",
+  "type": "joueur",
+  "top": [
+   521,
+   522,
+   523,
+   520,
+   524
+  ],
+  "status": "grounded",
+  "answer": "Jude Bellingham a marqué 2 buts en Euro 2024 (hors tirs au but). But contre Serbie à la 13e minute, Phase de groupes, le 16 juin 2024."
+ },
+ {
+  "id": "q033",
+  "question": "Combien de buts Vincent Aboubakar a-t-il marqués en Coupe du monde 2022 ?",
+  "type": "joueur",
+  "top": [
+   688,
+   689,
+   690,
+   687,
+   691
+  ],
+  "status": "grounded",
+  "answer": "Vincent Aboubakar a marqué 2 buts en Coupe du monde 2022 (hors tirs au but). But contre Brésil à la 92e minute, Phase de groupes, le 2 décembre 2022."
+ },
+ {
+  "id": "q034",
+  "question": "Quel est le total d'xG de Niclas Füllkrug en Coupe du monde 2022 ?",
+  "type": "joueur_xg",
+  "top": [
+   624,
+   625,
+   623,
+   622,
+   629
+  ],
+  "status": "grounded",
+  "answer": "Niclas Füllkrug totalise 1,69 xG en Coupe du monde 2022, pour 8 tirs. Niclas Füllkrug a délivré 1 passe décisive en Coupe du monde 2022."
+ },
+ {
+  "id": "q035",
+  "question": "Quel est le total d'xG de Carlos Soler en Ligue 1 2022/2023 ?",
+  "type": "joueur_xg",
+  "top": [
+   412,
+   413,
+   411,
+   410,
+   414
+  ],
+  "status": "grounded",
+  "answer": "Carlos Soler totalise 1,01 xG en Ligue 1 2022/2023, pour 8 tirs. Carlos Soler a délivré 2 passes décisives en Ligue 1 2022/2023."
+ },
+ {
+  "id": "q036",
+  "question": "Quel est le total d'xG de Neymar en Ligue 1 2022/2023 ?",
+  "type": "joueur_xg",
+  "top": [
+   619,
+   12,
+   620,
+   618,
+   617
+  ],
+  "status": "grounded",
+  "answer": "Les 32 matchs de Ligue 1 2022/2023 présents dans les données comptent 111 buts au total. Neymar totalise 7,40 xG en Ligue 1 2022/2023, pour 33 tirs."
+ },
+ {
+  "id": "q037",
+  "question": "Quel est le total d'xG de Vincent Aboubakar en Coupe du monde 2022 ?",
+  "type": "joueur_xg",
+  "top": [
+   689,
+   690,
+   688,
+   687,
+   691
+  ],
+  "status": "grounded",
+  "answer": "Vincent Aboubakar totalise 0,53 xG en Coupe du monde 2022, pour 6 tirs. Vincent Aboubakar a délivré 1 passe décisive en Coupe du monde 2022."
+ },
+ {
+  "id": "q038",
+  "question": "Quel est le bilan de Cameroun en Coupe du monde 2022 ?",
+  "type": "equipe",
+  "top": [
+   56,
+   59,
+   57,
+   58,
+   60
+  ],
+  "status": "grounded",
+  "answer": "Cameroun a joué 3 matchs en Coupe du monde 2022 : 1 victoire, 1 nul et 1 défaite (après prolongations, hors tirs au but). Cameroun a marqué 4 buts et en a encaissé 4 en Coupe du monde 2022."
+ },
+ {
+  "id": "q039",
+  "question": "Quel est le bilan de Portugal en Coupe du monde 2022 ?",
+  "type": "equipe",
+  "top": [
+   233,
+   239,
+   236,
+   235,
+   234
+  ],
+  "status": "grounded",
+  "answer": "Portugal a joué 5 matchs en Coupe du monde 2022 : 3 victoires, 0 nul et 2 défaites (après prolongations, hors tirs au but). Portugal a joué 5 matchs en Euro 2024 : 2 victoires, 2 nuls et 1 défaite (après prolongations, hors tirs au but)."
+ },
+ {
+  "id": "q040",
+  "question": "Quel est le bilan de Espagne en Euro 2024 ?",
+  "type": "equipe",
+  "top": [
+   311,
+   314,
+   313,
+   312,
+   1531
+  ],
+  "status": "grounded",
+  "answer": "Espagne a joué 7 matchs en Euro 2024 : 7 victoires, 0 nul et 0 défaite (après prolongations, hors tirs au but). Espagne a remporté la finale de la Euro 2024."
+ },
+ {
+  "id": "q041",
+  "question": "Quel est le bilan de République tchèque en Euro 2024 ?",
+  "type": "equipe",
+  "top": [
+   86,
+   89,
+   88,
+   87,
+   90
+  ],
+  "status": "grounded",
+  "answer": "République tchèque a joué 3 matchs en Euro 2024 : 0 victoire, 1 nul et 2 défaites (après prolongations, hors tirs au but). République tchèque a marqué 3 buts et en a encaissé 5 en Euro 2024."
+ },
+ {
+  "id": "q042",
+  "question": "Quel est le bilan de Iran en Coupe du monde 2022 ?",
+  "type": "equipe",
+  "top": [
+   164,
+   167,
+   165,
+   166,
+   168
+  ],
+  "status": "grounded",
+  "answer": "Iran a joué 3 matchs en Coupe du monde 2022 : 1 victoire, 0 nul et 2 défaites (après prolongations, hors tirs au but). Iran a marqué 4 buts et en a encaissé 7 en Coupe du monde 2022."
+ },
+ {
+  "id": "q043",
+  "question": "Qui a remporté la Coupe du monde 2022 ?",
+  "type": "vainqueur",
+  "top": [
+   23,
+   1,
+   314,
+   5,
+   125
+  ],
+  "status": "grounded",
+  "answer": "Argentine a remporté la finale de la Coupe du monde 2022. Argentine a remporté la Coupe du monde 2022 en battant France en finale."
+ },
+ {
+  "id": "q044",
+  "question": "Qui a remporté la Euro 2024 ?",
+  "type": "vainqueur",
+  "top": [
+   314,
+   5,
+   23,
+   1,
+   119
+  ],
+  "status": "grounded",
+  "answer": "Espagne a remporté la finale de la Euro 2024. Espagne a remporté la Euro 2024 en battant Angleterre en finale."
+ },
+ {
+  "id": "q045",
+  "question": "Comment s'est terminée la rencontre entre Paris Saint-Germain et Stade de Reims (Ligue 1 2021/2022) ?",
+  "type": "paraphrase",
+  "top": [
+   702,
+   757,
+   1223,
+   704,
+   759
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ },
+ {
+  "id": "q046",
+  "question": "Comment s'est terminée la rencontre entre Paris Saint-Germain et Lorient (Ligue 1 2022/2023) ?",
+  "type": "paraphrase",
+  "top": [
+   1281,
+   792,
+   1283,
+   752,
+   1282
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ },
+ {
+  "id": "q047",
+  "question": "Comment s'est terminée la rencontre entre Slovénie et Serbie (Euro 2024) ?",
+  "type": "paraphrase",
+  "top": [
+   1386,
+   1388,
+   1389,
+   286,
+   298
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ },
+ {
+  "id": "q048",
+  "question": "Hugo Ekitike : combien de réalisations en Ligue 1 2022/2023 ?",
+  "type": "paraphrase",
+  "top": [
+   503,
+   502,
+   501,
+   500,
+   504
+  ],
+  "status": "grounded",
+  "answer": "Hugo Ekitike a délivré 4 passes décisives en Ligue 1 2022/2023. Hugo Ekitike totalise 2,44 xG en Ligue 1 2022/2023, pour 19 tirs."
+ },
+ {
+  "id": "q049",
+  "question": "Vincent Aboubakar : combien de réalisations en Coupe du monde 2022 ?",
+  "type": "paraphrase",
+  "top": [
+   690,
+   689,
+   688,
+   687,
+   691
+  ],
+  "status": "grounded",
+  "answer": "Vincent Aboubakar a délivré 1 passe décisive en Coupe du monde 2022. Vincent Aboubakar totalise 0,53 xG en Coupe du monde 2022, pour 6 tirs."
+ },
+ {
+  "id": "q050",
+  "question": "Lionel Messi : combien de réalisations en Ligue 1 2022/2023 ?",
+  "type": "paraphrase",
+  "top": [
+   570,
+   569,
+   568,
+   567,
+   564
+  ],
+  "status": "grounded",
+  "answer": "Lionel Messi a délivré 14 passes décisives en Ligue 1 2022/2023. Lionel Messi totalise 13,87 xG en Ligue 1 2022/2023, pour 129 tirs."
+ },
+ {
+  "id": "q051",
+  "question": "Quel est le salaire de Kylian Mbappé ?",
+  "type": "hors_corpus",
+  "top": [
+   554,
+   543,
+   542,
+   548,
+   553
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ },
+ {
+  "id": "q052",
+  "question": "Combien de spectateurs ont assisté à la finale de la Coupe du monde 2022 ?",
+  "type": "hors_corpus",
+  "top": [
+   1,
+   23,
+   125,
+   29,
+   179
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ },
+ {
+  "id": "q053",
+  "question": "Combien a coûté le transfert de Neymar au PSG ?",
+  "type": "hors_corpus",
+  "top": [
+   209,
+   11,
+   8,
+   216,
+   610
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ },
+ {
+  "id": "q054",
+  "question": "Qui a remporté le Ballon d'or 2022 ?",
+  "type": "hors_corpus",
+  "top": [
+   23,
+   314,
+   1,
+   5,
+   125
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ },
+ {
+  "id": "q055",
+  "question": "Quel âge a Lionel Messi ?",
+  "type": "hors_corpus",
+  "top": [
+   560,
+   564,
+   565,
+   559,
+   570
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ },
+ {
+  "id": "q056",
+  "question": "Qui est l'entraîneur du Paris Saint-Germain ?",
+  "type": "hors_corpus",
+  "top": [
+   211,
+   218,
+   219,
+   777,
+   732
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ },
+ {
+  "id": "q057",
+  "question": "Combien de buts Erling Haaland a-t-il marqués en Premier League ?",
+  "type": "hors_corpus",
+  "top": [
+   45,
+   33,
+   117,
+   129,
+   336
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ },
+ {
+  "id": "q058",
+  "question": "Quel est le prix d'un billet pour le Parc des Princes ?",
+  "type": "hors_corpus",
+  "top": [
+   1262,
+   847,
+   817,
+   1281,
+   872
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ },
+ {
+  "id": "q059",
+  "question": "Quelle météo faisait-il pendant le match France - Maroc ?",
+  "type": "hors_corpus",
+  "top": [
+   1165,
+   946,
+   1199,
+   1527,
+   1397
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ },
+ {
+  "id": "q060",
+  "question": "Qui a gagné la Coupe du monde 2018 ?",
+  "type": "hors_corpus",
+  "top": [
+   125,
+   23,
+   53,
+   41,
+   113
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ },
+ {
+  "id": "q061",
+  "question": "Quel est le score de PSG - Real Madrid en Ligue des champions ?",
+  "type": "hors_corpus",
+  "top": [
+   11,
+   8,
+   216,
+   209,
+   712
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ },
+ {
+  "id": "q062",
+  "question": "Combien d'abonnés Instagram a Cristiano Ronaldo ?",
+  "type": "hors_corpus",
+  "top": [
+   237,
+   1422,
+   1474,
+   961,
+   1530
+  ],
+  "status": "refused",
+  "answer": "The documentation provided does not answer this question."
+ }
+]
