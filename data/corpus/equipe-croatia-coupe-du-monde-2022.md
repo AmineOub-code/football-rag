@@ -1,7 +1,41 @@
+---
+type: team
+competition: Coupe du monde 2022
+competition_base: Coupe du monde
+season: '2022'
+teams:
+- Croatie
+players:
+- Andrej Kramarić
+- Bruno Petković
+- Ivan Perišić
+- Joško Gvardiol
+- Lovro Majer
+- Marko Livaja
+- Mislav Oršić
+aliases:
+- Croatia
+- Vatreni
+- Croatia
+- Mondial
+- Mondial 2022
+- Coupe du monde
+- World Cup
+- CDM
+- Qatar 2022
+---
 # Croatie · Coupe du monde 2022
 
 ## Bilan de Croatie en Coupe du monde 2022
 Croatie a joué 7 matchs en Coupe du monde 2022 : 2 victoires, 4 nuls et 1 défaite (après prolongations, hors tirs au but).
+En Coupe du monde 2022, la Croatie a remporté 2 de ses 7 matchs, avec une différence de buts de +1.
+
+## Résultats marquants de la Croatie en Coupe du monde 2022
+Plus large victoire de la Croatie en Coupe du monde 2022 : Croatie 4 - 1 Canada (Phase de groupes, 27 novembre 2022).
+La Croatie a perdu 1 match en Coupe du monde 2022 : contre l'Argentine (Argentine 3 - 0 Croatie).
+
+## Victoires, nuls et défaites de la Croatie en Coupe du monde 2022
+Victoires : 2, nuls : 4, défaites : 1 pour la Croatie en Coupe du monde 2022 (7 matchs joués).
 
 ## Buts marqués et encaissés par Croatie en Coupe du monde 2022
 Croatie a marqué 8 buts et en a encaissé 7 en Coupe du monde 2022.
@@ -24,4 +58,5 @@ Quarts de finale (9 décembre 2022) : Croatie 1 - 1 Brésil, Croatie vainqueur a
 Demi-finales (13 décembre 2022) : Argentine 3 - 0 Croatie.
 Match pour la troisième place (17 décembre 2022) : Croatie 2 - 1 Maroc.
 
-_Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data)._
+## Source des données
+Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data).

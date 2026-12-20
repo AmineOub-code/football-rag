@@ -3,20 +3,20 @@
     "bm25": {
       "all": {
         "n": 50,
-        "recall@1": 0.66,
-        "recall@3": 1.0,
+        "recall@1": 0.58,
+        "recall@3": 0.86,
         "recall@5": 1.0,
-        "mrr": 0.82,
-        "ndcg@5": 0.8666603310000082
+        "mrr": 0.7216666666666667,
+        "ndcg@5": 0.7907690984159916
       },
       "by_type": {
         "buteur": {
           "n": 7,
           "recall@1": 0.0,
-          "recall@3": 1.0,
+          "recall@3": 0.7142857142857143,
           "recall@5": 1.0,
-          "mrr": 0.5,
-          "ndcg@5": 0.6309297535714575
+          "mrr": 0.3095238095238095,
+          "ndcg@5": 0.4801933023066837
         },
         "date": {
           "n": 5,
@@ -53,18 +53,18 @@
         "paraphrase": {
           "n": 6,
           "recall@1": 0.3333333333333333,
-          "recall@3": 1.0,
+          "recall@3": 0.5,
           "recall@5": 1.0,
-          "mrr": 0.5833333333333334,
-          "ndcg@5": 0.6884882922619097
+          "mrr": 0.513888888888889,
+          "ndcg@5": 0.6320049457033632
         },
         "score": {
           "n": 8,
-          "recall@1": 1.0,
+          "recall@1": 0.75,
           "recall@3": 1.0,
           "recall@5": 1.0,
-          "mrr": 1.0,
-          "ndcg@5": 1.0
+          "mrr": 0.875,
+          "ndcg@5": 0.9077324383928644
         },
         "vainqueur": {
           "n": 2,
@@ -73,218 +73,26 @@
           "recall@5": 1.0,
           "mrr": 0.5,
           "ndcg@5": 0.6309297535714575
-        },
-        "xg": {
-          "n": 6,
-          "recall@1": 0.3333333333333333,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 0.6666666666666666,
-          "ndcg@5": 0.7539531690476383
-        }
-      }
-    },
-    "dense": {
-      "all": {
-        "n": 50,
-        "recall@1": 0.56,
-        "recall@3": 0.82,
-        "recall@5": 0.9,
-        "mrr": 0.7013333333333334,
-        "ndcg@5": 0.7515057203980381
-      },
-      "by_type": {
-        "buteur": {
-          "n": 7,
-          "recall@1": 0.0,
-          "recall@3": 0.0,
-          "recall@5": 0.2857142857142857,
-          "mrr": 0.05714285714285715,
-          "ndcg@5": 0.11052937349558332
-        },
-        "date": {
-          "n": 5,
-          "recall@1": 1.0,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 1.0,
-          "ndcg@5": 1.0
-        },
-        "equipe": {
-          "n": 5,
-          "recall@1": 0.2,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 0.6,
-          "ndcg@5": 0.704743802857166
-        },
-        "joueur": {
-          "n": 7,
-          "recall@1": 1.0,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 1.0,
-          "ndcg@5": 1.0
-        },
-        "joueur_xg": {
-          "n": 4,
-          "recall@1": 1.0,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 1.0,
-          "ndcg@5": 1.0
-        },
-        "paraphrase": {
-          "n": 6,
-          "recall@1": 0.5,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 0.75,
-          "ndcg@5": 0.8154648767857288
-        },
-        "score": {
-          "n": 8,
-          "recall@1": 1.0,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 1.0,
-          "ndcg@5": 1.0
-        },
-        "vainqueur": {
-          "n": 2,
-          "recall@1": 0.0,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 0.41666666666666663,
-          "ndcg@5": 0.5654648767857288
         },
         "xg": {
           "n": 6,
           "recall@1": 0.0,
           "recall@3": 0.6666666666666666,
           "recall@5": 1.0,
-          "mrr": 0.3888888888888889,
-          "ndcg@5": 0.5423570628101931
-        }
-      }
-    },
-    "hybrid": {
-      "all": {
-        "n": 50,
-        "recall@1": 0.68,
-        "recall@3": 0.94,
-        "recall@5": 0.98,
-        "mrr": 0.7913333333333334,
-        "ndcg@5": 0.8385670876465273
-      },
-      "by_type": {
-        "buteur": {
-          "n": 7,
-          "recall@1": 0.0,
-          "recall@3": 0.5714285714285714,
-          "recall@5": 0.8571428571428571,
-          "mrr": 0.24761904761904763,
-          "ndcg@5": 0.39624365920986904
-        },
-        "date": {
-          "n": 5,
-          "recall@1": 1.0,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 1.0,
-          "ndcg@5": 1.0
-        },
-        "equipe": {
-          "n": 5,
-          "recall@1": 1.0,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 1.0,
-          "ndcg@5": 1.0
-        },
-        "joueur": {
-          "n": 7,
-          "recall@1": 1.0,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 1.0,
-          "ndcg@5": 1.0
-        },
-        "joueur_xg": {
-          "n": 4,
-          "recall@1": 1.0,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 1.0,
-          "ndcg@5": 1.0
-        },
-        "paraphrase": {
-          "n": 6,
-          "recall@1": 0.5,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 0.6944444444444445,
-          "ndcg@5": 0.7718216255952429
-        },
-        "score": {
-          "n": 8,
-          "recall@1": 1.0,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 1.0,
-          "ndcg@5": 1.0
-        },
-        "vainqueur": {
-          "n": 2,
-          "recall@1": 0.0,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 0.5,
-          "ndcg@5": 0.6309297535714575
-        },
-        "xg": {
-          "n": 6,
-          "recall@1": 0.3333333333333333,
-          "recall@3": 1.0,
-          "recall@5": 1.0,
-          "mrr": 0.611111111111111,
-          "ndcg@5": 0.7103099178571526
+          "mrr": 0.3055555555555555,
+          "ndcg@5": 0.47689218602446437
         }
       }
     }
   },
   "answers": {
-    "0.4": {
-      "answer_accuracy": 0.88,
-      "false_refusal_rate": 0.04,
-      "grounded_but_wrong_rate": 0.08,
-      "correct_refusal_rate": 0.5833333333333334,
-      "overall_accuracy": 0.8225806451612904,
-      "latency_ms_median": 5.359699999985423
-    },
     "0.5": {
       "answer_accuracy": 0.88,
       "false_refusal_rate": 0.06,
       "grounded_but_wrong_rate": 0.06,
       "correct_refusal_rate": 1.0,
       "overall_accuracy": 0.9032258064516129,
-      "latency_ms_median": 5.535721500109503
-    },
-    "0.6": {
-      "answer_accuracy": 0.84,
-      "false_refusal_rate": 0.1,
-      "grounded_but_wrong_rate": 0.06,
-      "correct_refusal_rate": 1.0,
-      "overall_accuracy": 0.8709677419354839,
-      "latency_ms_median": 4.567732499936028
-    },
-    "0.7": {
-      "answer_accuracy": 0.72,
-      "false_refusal_rate": 0.28,
-      "grounded_but_wrong_rate": 0.0,
-      "correct_refusal_rate": 1.0,
-      "overall_accuracy": 0.7741935483870968,
-      "latency_ms_median": 4.780636999953458
+      "latency_ms_median": 7.03937200000837
     }
   },
   "per_type": {

@@ -1,3 +1,25 @@
+---
+type: competition
+competition: Euro 2024
+competition_base: Euro
+season: '2024'
+players:
+- Cody Gakpo
+- Daniel Olmo
+- Georges Mikautadze
+- Harry Kane
+- Ivan Schranz
+- Jamal Musiala
+- Breel Embolo
+- Donyell Malen
+- Fabián Ruiz
+- Florian Wirtz
+aliases:
+- Euro
+- Championnat d'Europe
+- Championnat d'Europe 2024
+- Euro en Allemagne
+---
 # Euro 2024 · vue d'ensemble
 
 ## Couverture des données Euro 2024
@@ -9,6 +31,8 @@ Finale de l'Euro 2024 (14 juillet 2024) : Espagne 2 - 1 Angleterre.
 
 ## Nombre de buts en Euro 2024
 Les 51 matchs de l'Euro 2024 présents dans les données comptent 117 buts au total.
+Moyenne de buts par match en Euro 2024 : 2,29.
+Match le plus prolifique de l'Euro 2024 dans les données : Allemagne 5 - 1 Écosse (Phase de groupes, 14 juin 2024).
 
 ## Meilleurs buteurs Euro 2024
 1. Cody Gakpo (Pays-Bas) : 3 buts pour 0,88 xG en Euro 2024.
@@ -22,4 +46,5 @@ Les 51 matchs de l'Euro 2024 présents dans les données comptent 117 buts au to
 9. Fabián Ruiz (Espagne) : 2 buts pour 1,14 xG en Euro 2024.
 10. Florian Wirtz (Allemagne) : 2 buts pour 0,58 xG en Euro 2024.
 
-_Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data)._
+## Source des données
+Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data).

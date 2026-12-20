@@ -12,6 +12,8 @@ from pathlib import Path
 import yaml
 from grounded_rag.pipeline import RAGPipeline
 
+from .meta import attach_metadata, load_metadata
+
 ROOT = Path(__file__).resolve().parents[1]
 CORPUS_DIR = ROOT / "data" / "corpus"
 EVAL_PATH = ROOT / "data" / "eval" / "qa.jsonl"
@@ -41,4 +43,8 @@ def load_config(path: str | Path | None = None, **overrides) -> dict:
 
 
 def build_pipeline(config: dict | None = None) -> RAGPipeline:
-    return RAGPipeline(config or load_config())
+    """grounded-rag pipeline on the football corpus; chunks carry the document metadata (front matter)."""
+    cfg = config or load_config()
+    rag = RAGPipeline(cfg)
+    attach_metadata(rag, load_metadata(cfg["corpus"]))
+    return rag

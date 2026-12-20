@@ -1,7 +1,8 @@
 """The corpus generator on a tiny synthetic StatsBomb match: every sentence must come from the data."""
 import json
 
-from football_rag.corpus import build_corpus, plural, score_line, slug, xg_fr
+from football_rag.corpus import art, build_corpus, de, plural, score_line, slug, xg_fr
+from football_rag.meta import split_front_matter
 
 HOME, AWAY = {"id": 1, "name": "Argentina"}, {"id": 2, "name": "France"}
 
@@ -32,6 +33,8 @@ def _write_fixture(raw):
         _shot(1, HOME, messi, 22, "Goal", 0.3, period=1, key_pass="p1"),
         _shot(2, {"id": 2, "name": "France national team"}, mbappe, 79, "Goal", 0.79, penalty=True),
         _shot(3, AWAY, mbappe, 85, "Off T", 0.05),
+        {"id": "sub1", "type": {"name": "Substitution"}, "team": AWAY, "player": mbappe, "minute": 90, "period": 2,
+         "substitution": {"replacement": {"id": 9, "name": "Olivier Giroud"}}},
         _shot(4, HOME, messi, 0, "Goal", 0.78, period=5, penalty=True),  # shoot-out: not a goal, not xG
         _shot(5, AWAY, mbappe, 0, "Saved", 0.78, period=5, penalty=True),
     ]
@@ -39,13 +42,15 @@ def _write_fixture(raw):
     lineups = [
         {"team_id": 1, "team_name": "Argentina", "lineup": [
             {"player_id": 10, "player_name": "Lionel Andrés Messi Cuccittini", "player_nickname": "Lionel Messi",
-             "cards": [{"time": "12:30", "card_type": "Yellow Card"}],
+             "cards": [{"time": "12:30", "card_type": "Yellow Card", "period": 1}],
              "positions": [{"start_reason": "Starting XI"}]},
             {"player_id": 11, "player_name": "Ángel Di María", "player_nickname": None, "cards": [],
              "positions": [{"start_reason": "Starting XI"}]}]},
         {"team_id": 2, "team_name": "France", "lineup": [
             {"player_id": 7, "player_name": "Kylian Mbappé Lottin", "player_nickname": "Kylian Mbappé", "cards": [],
-             "positions": [{"start_reason": "Starting XI"}]}]},
+             "positions": [{"start_reason": "Starting XI"}]},
+            {"player_id": 9, "player_name": "Olivier Giroud", "player_nickname": None, "cards": [],
+             "positions": [{"start_reason": "Substitution - On"}]}]},
     ]
     (raw / "lineups" / "99.json").write_text(json.dumps(lineups))
 
@@ -61,8 +66,23 @@ def test_build_corpus_from_raw_statsbomb(tmp_path):
     assert "Kylian Mbappé a marqué pour France à la 80e minute, sur penalty." in doc
     assert "Argentine : 0,30 xG, 1 tir dont 1 cadré." in doc  # shoot-out excluded
     assert "France : 0,84 xG, 2 tirs dont 1 cadré." in doc
-    assert "Carton jaune pour Lionel Messi (Argentine) à la 13e minute." in doc
     assert "StatsBomb Open Data" in doc
+    # natural narrative, half-time, xG per half and minute-by-minute timeline, all computed from the events
+    assert "Après un match nul 1 partout, l'Argentine l'a emporté aux tirs au but face à la France (1 - 0)." in doc
+    assert "À la mi-temps du match Argentine - France, le score était de 1 - 0." in doc
+    assert "Argentine : 0,30 xG en première période, 0,00 xG en seconde période." in doc
+    assert "13e : carton jaune pour Lionel Messi (Argentine)." in doc
+    assert "91e : Olivier Giroud remplace Kylian Mbappé (France)." in doc
+    # front matter: metadata for filtering, never indexed as text
+    meta, body = split_front_matter(doc)
+    assert meta["type"] == "match" and meta["competition"] == "Coupe du monde 2022" and meta["stage"] == "Finale"
+    assert meta["teams"] == ["Argentine", "France"] and meta["date"] == "2022-12-18" and meta["season"] == "2022"
+    assert "Mondial" in meta["aliases"] and "les Bleus" in meta["aliases"]
+    assert body.startswith("# Match Argentine - France")
+    entities = json.loads((tmp_path / "entities.json").read_text(encoding="utf-8"))
+    assert "Lionel Andrés Messi Cuccittini" in entities["players"]["Lionel Messi"]
+    assert "Messi" in entities["players"]["Lionel Messi"] and "PSG" in entities["teams"].get("Paris Saint-Germain",
+                                                                                              ["PSG"])
     comp = (out / "competition-coupe-du-monde-2022.md").read_text(encoding="utf-8")
     assert "Argentine a remporté la Coupe du monde 2022 en battant France en finale." in comp
     assert {p["player"] for p in manifest["players"]} == {"Lionel Messi", "Kylian Mbappé"}
@@ -73,3 +93,6 @@ def test_formatting_helpers():
     assert plural(1, "but") == "1 but" and plural(0, "victoire") == "0 victoire" and plural(3, "but") == "3 buts"
     assert slug("Saint-Étienne") == "saint-etienne"
     assert callable(score_line)
+    assert art("France") == "la France" and art("Argentine") == "l'Argentine" and art("Maroc") == "le Maroc"
+    assert art("Pays-Bas") == "les Pays-Bas" and art("Lens") == "Lens" and art("Espagne") == "l'Espagne"
+    assert de("Maroc") == "du Maroc" and de("Pays-Bas") == "des Pays-Bas" and de("France") == "de la France"

@@ -1,7 +1,47 @@
+---
+type: team
+competition: Ligue 1 2021/2022
+competition_base: Ligue 1
+season: 2021/2022
+teams:
+- Paris Saint-Germain
+players:
+- Kylian Mbappé
+- Neymar
+- Lionel Messi
+- Danilo Pereira
+- Marquinhos
+- Ángel Di María
+- Mauro Icardi
+- Achraf Hakimi
+- Georginio Wijnaldum
+- Leandro Paredes
+- Marco Verratti
+- Presnel Kimpembe
+- Sergio Ramos
+aliases:
+- PSG
+- Paris SG
+- Paris
+- le PSG
+- les Parisiens
+- Ligue 1 21/22
+- L1 2021-2022
+- saison 2021-2022
+- 2021/22
+---
 # Paris Saint-Germain · Ligue 1 2021/2022
 
 ## Bilan de Paris Saint-Germain en Ligue 1 2021/2022
 Paris Saint-Germain a joué 26 matchs en Ligue 1 2021/2022 : 16 victoires, 7 nuls et 3 défaites (après prolongations, hors tirs au but).
+En Ligue 1 2021/2022, le Paris Saint-Germain a remporté 16 de ses 26 matchs, avec une différence de buts de +38.
+
+## Résultats marquants du Paris Saint-Germain en Ligue 1 2021/2022
+Plus large victoire du Paris Saint-Germain en Ligue 1 2021/2022 : Clermont Foot 1 - 6 Paris Saint-Germain (Championnat, journée 31, 9 avril 2022).
+Le Paris Saint-Germain a perdu 3 matchs en Ligue 1 2021/2022 : contre Rennes (Rennes 2 - 0 Paris Saint-Germain), contre Nantes (Nantes 3 - 1 Paris Saint-Germain), contre Nice (Nice 1 - 0 Paris Saint-Germain).
+
+## Victoires, nuls et défaites du Paris Saint-Germain en Ligue 1 2021/2022
+Victoires : 16, nuls : 7, défaites : 3 pour le Paris Saint-Germain en Ligue 1 2021/2022 (26 matchs joués).
 
 ## Buts marqués et encaissés par Paris Saint-Germain en Ligue 1 2021/2022
 Paris Saint-Germain a marqué 61 buts et en a encaissé 23 en Ligue 1 2021/2022.
@@ -43,4 +83,5 @@ Championnat, journée 36 (8 mai 2022) : Paris Saint-Germain 2 - 2 Troyes.
 Championnat, journée 37 (14 mai 2022) : Montpellier 0 - 4 Paris Saint-Germain.
 Championnat, journée 38 (21 mai 2022) : Paris Saint-Germain 5 - 0 Metz.
 
-_Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data)._
+## Source des données
+Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data).

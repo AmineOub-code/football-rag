@@ -1,3 +1,21 @@
+---
+type: player
+competition: Coupe du monde 2022
+competition_base: Coupe du monde
+season: '2022'
+teams:
+- Croatie
+players:
+- Andrej Kramarić
+aliases:
+- Kramarić
+- Mondial
+- Mondial 2022
+- Coupe du monde
+- World Cup
+- CDM
+- Qatar 2022
+---
 # Andrej Kramarić · Coupe du monde 2022
 
 ## Matchs joués par Andrej Kramarić en Coupe du monde 2022
@@ -5,6 +23,8 @@ Andrej Kramarić (Croatie) a joué 7 matchs en Coupe du monde 2022, dont 7 comme
 
 ## Buts marqués par Andrej Kramarić en Coupe du monde 2022
 Andrej Kramarić a marqué 2 buts en Coupe du monde 2022 (hors tirs au but).
+Avec Croatie, Andrej Kramarić a trouvé le chemin des filets 2 fois en 7 matchs de Coupe du monde 2022, soit 0,29 but par match.
+Andrej Kramarić a converti 2 de ses 10 tirs en Coupe du monde 2022 (20 % de réussite), pour un écart buts - xG de +0,91.
 
 ## xG de Andrej Kramarić en Coupe du monde 2022
 Andrej Kramarić totalise 1,09 xG en Coupe du monde 2022, pour 10 tirs.
@@ -13,7 +33,7 @@ Andrej Kramarić totalise 1,09 xG en Coupe du monde 2022, pour 10 tirs.
 Andrej Kramarić a délivré 0 passe décisive en Coupe du monde 2022.
 
 ## Liste des buts de Andrej Kramarić en Coupe du monde 2022
-But contre Canada à la 36e minute, Phase de groupes, le 27 novembre 2022.
-But contre Canada à la 70e minute, Phase de groupes, le 27 novembre 2022.
+Détail des buts de Andrej Kramarić en Coupe du monde 2022 : contre le Canada à la 36e minute (Phase de groupes, 27 novembre 2022) ; contre le Canada à la 70e minute (Phase de groupes, 27 novembre 2022).
 
-_Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data)._
+## Source des données
+Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data).

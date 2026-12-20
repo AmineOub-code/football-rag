@@ -1,7 +1,49 @@
+---
+type: team
+competition: Ligue 1 2022/2023
+competition_base: Ligue 1
+season: 2022/2023
+teams:
+- Paris Saint-Germain
+players:
+- Kylian Mbappé
+- Lionel Messi
+- Neymar
+- Achraf Hakimi
+- Carlos Soler
+- Fabián Ruiz
+- Hugo Ekitike
+- Renato Sanches
+- Sergio Ramos
+- Danilo Pereira
+- Juan Bernat
+- Marquinhos
+- Nuno Mendes
+- Vitinha
+- Warren Zaire Emery
+aliases:
+- PSG
+- Paris SG
+- Paris
+- le PSG
+- les Parisiens
+- Ligue 1 22/23
+- L1 2022-2023
+- saison 2022-2023
+- 2022/23
+---
 # Paris Saint-Germain · Ligue 1 2022/2023
 
 ## Bilan de Paris Saint-Germain en Ligue 1 2022/2023
 Paris Saint-Germain a joué 32 matchs en Ligue 1 2022/2023 : 24 victoires, 3 nuls et 5 défaites (après prolongations, hors tirs au but).
+En Ligue 1 2022/2023, le Paris Saint-Germain a remporté 24 de ses 32 matchs, avec une différence de buts de +49.
+
+## Résultats marquants du Paris Saint-Germain en Ligue 1 2022/2023
+Plus large victoire du Paris Saint-Germain en Ligue 1 2022/2023 : Lille 1 - 7 Paris Saint-Germain (Championnat, journée 3, 21 août 2022).
+Le Paris Saint-Germain a perdu 5 matchs en Ligue 1 2022/2023 : contre Rennes (Rennes 1 - 0 Paris Saint-Germain), contre Rennes (Paris Saint-Germain 0 - 2 Rennes), contre Lyon (Paris Saint-Germain 0 - 1 Lyon), contre Lorient (Paris Saint-Germain 1 - 3 Lorient), contre Clermont Foot (Paris Saint-Germain 2 - 3 Clermont Foot).
+
+## Victoires, nuls et défaites du Paris Saint-Germain en Ligue 1 2022/2023
+Victoires : 24, nuls : 3, défaites : 5 pour le Paris Saint-Germain en Ligue 1 2022/2023 (32 matchs joués).
 
 ## Buts marqués et encaissés par Paris Saint-Germain en Ligue 1 2022/2023
 Paris Saint-Germain a marqué 80 buts et en a encaissé 31 en Ligue 1 2022/2023.
@@ -49,4 +91,5 @@ Championnat, journée 36 (21 mai 2023) : Auxerre 1 - 2 Paris Saint-Germain.
 Championnat, journée 37 (27 mai 2023) : Strasbourg 1 - 1 Paris Saint-Germain.
 Championnat, journée 38 (3 juin 2023) : Paris Saint-Germain 2 - 3 Clermont Foot.
 
-_Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data)._
+## Source des données
+Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data).

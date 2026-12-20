@@ -1,3 +1,27 @@
+---
+type: competition
+competition: Coupe du monde 2022
+competition_base: Coupe du monde
+season: '2022'
+players:
+- Kylian Mbappé
+- Lionel Messi
+- Julián Álvarez
+- Olivier Giroud
+- Bukayo Saka
+- Cody Gakpo
+- Enner Valencia
+- Gonçalo Ramos
+- Marcus Rashford
+- Richarlison
+aliases:
+- Mondial
+- Mondial 2022
+- Coupe du monde
+- World Cup
+- CDM
+- Qatar 2022
+---
 # Coupe du monde 2022 · vue d'ensemble
 
 ## Couverture des données Coupe du monde 2022
@@ -9,6 +33,8 @@ Finale de la Coupe du monde 2022 (18 décembre 2022) : Argentine 3 - 3 France, A
 
 ## Nombre de buts en Coupe du monde 2022
 Les 64 matchs de la Coupe du monde 2022 présents dans les données comptent 172 buts au total.
+Moyenne de buts par match en Coupe du monde 2022 : 2,69.
+Match le plus prolifique de la Coupe du monde 2022 dans les données : Angleterre 6 - 2 Iran (Phase de groupes, 21 novembre 2022).
 
 ## Meilleurs buteurs Coupe du monde 2022
 1. Kylian Mbappé (France) : 8 buts pour 4,23 xG en Coupe du monde 2022.
@@ -22,4 +48,5 @@ Les 64 matchs de la Coupe du monde 2022 présents dans les données comptent 172
 9. Marcus Rashford (Angleterre) : 3 buts pour 1,38 xG en Coupe du monde 2022.
 10. Richarlison (Brésil) : 3 buts pour 1,62 xG en Coupe du monde 2022.
 
-_Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data)._
+## Source des données
+Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data).
