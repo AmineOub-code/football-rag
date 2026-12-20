@@ -42,19 +42,30 @@ def cmd_build(args, cfg) -> None:
     manifest = build_corpus(raw, Path(args.out))
     items = build_eval(manifest)
     write_eval(items, Path(args.eval_out))
+    from .evalset_v2 import UNANSWERABLE_HOLDOUT, build_eval_v2, write_eval_v2
+
+    entities = json.loads((Path(args.out).parent / "entities.json").read_text(encoding="utf-8"))
+    eval_dir = Path(args.eval_out).parent
+    write_eval_v2(build_eval_v2(manifest, items, Path(args.out), entities), eval_dir / "qa_v2.jsonl")
+    write_eval_v2(build_eval_v2(manifest, [], Path(args.out), entities, seed=2027,
+                                unanswerable=UNANSWERABLE_HOLDOUT, prefix="ho"), eval_dir / "qa_v2_holdout.jsonl")
     n_docs = len(list(Path(args.out).glob("*.md")))
     print(f"{n_docs} documents écrits dans {args.out} en {time.perf_counter() - t0:.1f} s · "
           f"{len(items)} questions d'évaluation dans {args.eval_out}")
 
 
 def cmd_ask(args, cfg) -> None:
-    rag = build_pipeline(cfg)
+    rag = build_pipeline(cfg) if args.raw else _smart(cfg)
+    if not args.raw and args.question and not args.json:
+        a = rag.analyze(args.question)
+        print(f"Question réécrite : {a.canonical}\nFiltres : {a.filters() or 'aucun'}")
     if args.question and args.json:
         print(json.dumps(rag.ask(args.question).to_dict(), ensure_ascii=False, indent=2))
     elif args.question:
         _print_answer(rag.ask(args.question))
     else:
-        print(f"{len(rag.chunks)} passages indexés en {rag.index_seconds:.2f} s. Ligne vide pour quitter.")
+        base = rag if args.raw else rag.rag
+        print(f"{len(base.chunks)} passages indexés en {base.index_seconds:.2f} s. Ligne vide pour quitter.")
         for line in sys.stdin:
             if not line.strip():
                 break
@@ -62,7 +73,7 @@ def cmd_ask(args, cfg) -> None:
 
 
 def cmd_search(args, cfg) -> None:
-    rag = build_pipeline(cfg)
+    rag = build_pipeline(cfg) if args.raw else _smart(cfg)
     for rank, h in enumerate(rag.retrieve(args.question, args.k), 1):
         print(f"{rank}. {h.score:6.2f}  {h.chunk.doc} · {h.chunk.section}")
 
@@ -147,6 +158,19 @@ def cmd_eval(args, cfg) -> None:
         path.with_suffix(".json").write_text(json.dumps(out, ensure_ascii=False, indent=2), encoding="utf-8")
 
 
+def cmd_eval_v2(args, cfg) -> None:
+    from .eval_v2 import main as eval_v2_main
+
+    eval_v2_main(Path(args.dataset), Path(args.holdout) if args.holdout else None,
+                 Path(args.out) if args.out else None)
+
+
+def _smart(cfg):
+    from .smart import FootballRAG
+
+    return FootballRAG(build_pipeline(cfg))
+
+
 def cmd_export(args, cfg) -> None:
     from .export import export_demo
 
@@ -167,9 +191,15 @@ def main(argv: list[str] | None = None) -> None:
     a = sub.add_parser("ask", help="poser une question (ou mode interactif sans question)")
     a.add_argument("question", nargs="?")
     a.add_argument("--json", action="store_true")
+    a.add_argument("--raw", action="store_true", help="moteur seul, sans l'analyseur football")
     s = sub.add_parser("search", help="afficher les passages trouvés et leur score")
     s.add_argument("question")
     s.add_argument("-k", type=int, default=5)
+    s.add_argument("--raw", action="store_true", help="moteur seul, sans l'analyseur football")
+    v = sub.add_parser("eval-v2", help="comparer moteur seul et analyseur football (jeu v2 + jeu réservé)")
+    v.add_argument("--dataset", default=str(EVAL_PATH.parent / "qa_v2.jsonl"))
+    v.add_argument("--holdout", default=str(EVAL_PATH.parent / "qa_v2_holdout.jsonl"))
+    v.add_argument("--out", help="écrire le rapport Markdown ici (et un .json à côté)")
     e = sub.add_parser("eval", help="mesurer la recherche et les réponses sur le jeu de test")
     e.add_argument("--dataset", default=str(EVAL_PATH))
     e.add_argument("--compare", action="store_true", help="comparer bm25 / dense / hybrid")
@@ -180,7 +210,7 @@ def main(argv: list[str] | None = None) -> None:
     x.add_argument("--dataset", default=str(EVAL_PATH))
     args = p.parse_args(argv)
     cfg = load_config(args.config)
-    {"build": cmd_build, "ask": cmd_ask, "search": cmd_search, "eval": cmd_eval,
+    {"build": cmd_build, "ask": cmd_ask, "search": cmd_search, "eval": cmd_eval, "eval-v2": cmd_eval_v2,
      "export-demo": cmd_export}[args.cmd](args, cfg)
 
 
