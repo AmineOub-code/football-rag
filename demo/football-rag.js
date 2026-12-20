@@ -485,6 +485,25 @@
     return res;
   };
 
+  // Passages to hand to an LLM: same analysis, filters and ranking as the offline answer.
+  // Out-of-scope questions return no passage (the LLM is not called); comparisons get the best passages of each
+  // sub-question; otherwise the focused top-k.
+  Smart.prototype.passages = function (q, k) {
+    var a = this.analyze(q), self = this, hits = [];
+    k = k || this.engine.params.top_k;
+    if (a.out_of_scope) return { analysis: a, hits: [] };
+    if (a.comparison) {
+      var subs = this.subquestions(a), per = Math.max(1, Math.floor(k / subs.length));
+      subs.forEach(function (sub) {
+        var sa = self.analyze(sub);
+        hits = hits.concat(self.focus(self.rank(sa, per), sa));
+      });
+    } else {
+      hits = this.focus(this.rank(a, k), a);
+    }
+    return { analysis: a, hits: hits };
+  };
+
   var api = { fold: fold, tokenize: tokenize, sentences: sentences, stem: stem, Engine: Engine, Analyzer: Analyzer,
     Smart: Smart, filtersOf: filtersOf, decoder: decoder };
 
@@ -540,6 +559,56 @@
       form.parentNode.insertBefore(lab, form.nextSibling);
       toggle.addEventListener("change", function () { if (input.value.trim()) run(input.value.trim()); });
     }
+
+    // ---- optional IA mode (LLM behind a same-origin endpoint, e.g. the portfolio's /api/rag).
+    // Enabled only when the container declares data-llm-endpoint; the standalone demo stays 100 % offline.
+    var endpoint = app.getAttribute("data-llm-endpoint");
+    var mode = "offline", llmOk = false, history = [], busy = false;
+    var btnLlm = null, btnOff = null, notice = null, live = app.querySelector(".bench-head .live");
+    var desc = app.querySelector("#frag-modedesc"), submit = form.querySelector("button[type=submit]");
+    var DESC = {
+      llm: "Mode IA : l'analyseur football et la recherche BM25 retrouvent les passages, Mistral rédige la réponse à partir d'eux seuls, puis le serveur vérifie chaque citation (extrait copié mot pour mot) et chaque nombre. Sinon, le système s'abstient.",
+      offline: "Mode hors ligne : tout tourne dans votre navigateur, analyseur football, recherche BM25 et réponse extractive, sans LLM. Chaque phrase de la réponse est copiée d'un passage du corpus ; si la question n'est pas couverte, le système refuse.",
+    };
+    function setMode(m) {
+      mode = m;
+      if (btnLlm) {
+        btnLlm.setAttribute("aria-pressed", String(m === "llm"));
+        btnOff.setAttribute("aria-pressed", String(m === "offline"));
+      }
+      if (live && endpoint) live.textContent = m === "llm" ? "IA Mistral · citations vérifiées" : "tout dans le navigateur";
+      if (desc && endpoint) desc.textContent = DESC[m];
+    }
+    function setLlmAvailable(ok, why) {
+      llmOk = ok;
+      if (!btnLlm) return;
+      btnLlm.disabled = !ok;
+      btnLlm.title = ok ? "" : "Mode IA indisponible" + (why ? " (" + why + ")" : "");
+    }
+    function showNotice(text) { if (notice) { notice.textContent = text; notice.hidden = !text; } }
+    if (endpoint && typeof fetch === "function") {
+      var controls = form.parentNode, modeBar = el("div", "frag-mode");
+      notice = el("p", "frag-notice");
+      modeBar.setAttribute("role", "group");
+      modeBar.setAttribute("aria-label", "Mode de réponse");
+      btnLlm = el("button", null, "IA (Mistral)");
+      btnOff = el("button", null, "Hors ligne (BM25 extractif)");
+      [btnLlm, btnOff].forEach(function (b) { b.type = "button"; modeBar.appendChild(b); });
+      notice.hidden = true;
+      notice.setAttribute("role", "status");
+      controls.insertBefore(notice, form);
+      controls.insertBefore(modeBar, notice);
+      btnLlm.addEventListener("click", function () { if (llmOk) { setMode("llm"); showNotice(""); } });
+      btnOff.addEventListener("click", function () { setMode("offline"); showNotice(""); });
+      setLlmAvailable(false, "vérification en cours");
+      setMode("offline");
+      fetch(endpoint, { method: "GET", headers: { Accept: "application/json" }, credentials: "same-origin" })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (j) {
+          if (j && j.ok) { setLlmAvailable(true); setMode("llm"); } else setLlmAvailable(false, "non configuré");
+        })
+        .catch(function () { setLlmAvailable(false, "pas de serveur"); });
+    }
     (data.suggestions || []).forEach(function (q) {
       var b = el("button", null, q);
       b.type = "button";
@@ -578,7 +647,151 @@
       return box;
     }
 
+
+    var REASONS = {
+      no_key: "clé Mistral non configurée", origin: "origine refusée", rate_limit: "trop de questions en une minute",
+      ip_daily_limit: "quota quotidien atteint pour vous", daily_limit: "quota quotidien du site atteint",
+      timeout: "Mistral n'a pas répondu à temps", llm_rate_limit: "Mistral est saturé", llm_error: "erreur de Mistral",
+      network: "serveur injoignable",
+    };
+
     function run(q) {
+      if (busy) return;
+      if (endpoint && mode === "llm" && llmOk && (!toggle || toggle.checked)) runLlm(q);
+      else runOffline(q);
+    }
+
+    function fallback(q, reason) {
+      if (reason === "no_key" || reason === "origin" || reason === "daily_limit") { setLlmAvailable(false, REASONS[reason]); setMode("offline"); }
+      showNotice("Mode IA indisponible (" + (REASONS[reason] || reason || "erreur") + ") : réponse en mode hors ligne.");
+      runOffline(q);
+    }
+
+    function runLlm(q) {
+      busy = true;
+      submit.disabled = true;
+      showNotice("");
+      out.replaceChildren();
+      var head = el("div", "frag-head");
+      head.appendChild(el("span", "pill info", "IA en cours"));
+      out.appendChild(head);
+      out.appendChild(el("p", "frag-placeholder", "Analyse de la question, recherche des passages, puis rédaction et vérification de la réponse par Mistral…"));
+      var done = function () { busy = false; submit.disabled = false; };
+      fetch(endpoint, {
+        method: "POST", credentials: "same-origin",
+        headers: { "Content-Type": "application/json", Accept: "application/json" },
+        body: JSON.stringify({ question: q, history: history }),
+      })
+        .then(function (r) { return r.json().catch(function () { return { fallback: true, reason: "llm_error" }; }); })
+        .then(function (j) {
+          done();
+          if (!j || j.fallback || j.mode !== "llm") return fallback(q, j && (j.reason || j.error));
+          renderLlm(q, j);
+        })
+        .catch(function () { done(); fallback(q, "network"); });
+    }
+
+    function quoteMarked(text, quote, terms) {
+      var i = quote ? text.toLowerCase().indexOf(quote.toLowerCase()) : -1;
+      if (i < 0) return highlighted(text, terms);
+      var frag = document.createDocumentFragment();
+      frag.appendChild(document.createTextNode(text.slice(0, i)));
+      frag.appendChild(el("mark", null, text.slice(i, i + quote.length)));
+      frag.appendChild(document.createTextNode(text.slice(i + quote.length)));
+      return frag;
+    }
+
+    function renderLlm(q, r) {
+      var a = r.analysis || null;
+      var terms = Array.from(new Set(tokenize(a ? a.canonical : q)));
+      var byId = {};
+      r.passages.forEach(function (p) { byId[p.id] = p; });
+      out.replaceChildren();
+      var head = el("div", "frag-head");
+      var label = r.status === "grounded" ? ["ok", "réponse IA vérifiée"] : r.status === "abstained" ? ["bad", "abstention"] : ["warn", "refus"];
+      head.appendChild(el("span", "pill " + label[0], label[1]));
+      head.appendChild(el("span", "mono muted frag-ms", "analyseur + Mistral · " + fmt((r.trace.totalMs || 0) / 1000, 1) + " s"));
+      out.appendChild(head);
+      if (a) out.appendChild(analysisBox(a));
+      if (r.status === "grounded") {
+        out.appendChild(el("p", "frag-answer", r.answer));
+        var v = r.verification || {};
+        out.appendChild(el("p", "frag-verif ok mono", "Citations vérifiées : " + v.checkedQuotes + "/" + r.citations.length +
+          (v.checkedNumbers && v.checkedNumbers.length ? " · chiffres vérifiés : " + v.checkedNumbers.join(", ").replace(/\./g, ",") : "")));
+        var cites = el("div", "chips frag-cites"), box = el("div", "frag-src"), buttons = [];
+        box.hidden = true;
+        var show = function (c, btn) {
+          buttons.forEach(function (b) { b.setAttribute("aria-pressed", String(b === btn)); });
+          var p = byId[c.id];
+          box.replaceChildren();
+          box.appendChild(el("div", "frag-src-head mono", p.doc + " · " + p.section));
+          var body = el("p", "frag-src-body");
+          body.appendChild(quoteMarked(p.text, c.quote, terms));
+          box.appendChild(body);
+          box.hidden = false;
+        };
+        r.citations.forEach(function (c) {
+          var b = el("button", "chip frag-cite", "[" + c.id + "] " + c.doc.replace(/\.md$/, ""));
+          b.type = "button";
+          b.setAttribute("aria-pressed", "false");
+          b.addEventListener("click", function () { show(c, b); });
+          buttons.push(b);
+          cites.appendChild(b);
+        });
+        out.appendChild(el("div", "lbl", "Sources (cliquez pour voir le passage, l'extrait cité est surligné) :"));
+        out.appendChild(cites);
+        out.appendChild(box);
+        if (r.citations.length) show(r.citations[0], buttons[0]);
+        history.push({ question: q, answer: r.answer });
+        if (history.length > 2) history.shift();
+      } else if (r.status === "abstained") {
+        out.appendChild(el("p", "frag-answer", "La réponse du modèle n'a pas passé la vérification, même après une correction : je préfère ne rien affirmer."));
+        out.appendChild(el("p", "frag-verif bad mono", "Vérification : " + ((r.verification && r.verification.problems) || []).join(" ; ")));
+      } else if (a && a.out_of_scope) {
+        out.appendChild(el("p", "frag-answer", "Hors du corpus (" + a.out_of_scope + ") : le corpus couvre le PSG en " +
+          "Ligue 1 2021/2022 et 2022/2023, la Coupe du monde 2022 et l'Euro 2024. Le LLM n'a pas été appelé."));
+      } else {
+        out.appendChild(el("p", "frag-answer", "Les passages retrouvés ne permettent pas de répondre : le modèle s'abstient au lieu d'inventer."));
+      }
+      var why = el("details", "code frag-why");
+      why.appendChild(el("summary", null, "Trace : analyse, recherche, appel au LLM, vérification"));
+      var inner = el("div", "inner");
+      var t = r.trace, lines = [
+        "modèle        " + t.model,
+        "recherche     analyseur + BM25, " + r.passages.length + " passages en " + t.retrievalMs + " ms",
+        "appels LLM    " + t.attempts + (t.llmMs.length ? " (" + t.llmMs.map(function (x) { return x + " ms"; }).join(", ") + ")" : ""),
+        "jetons        " + t.tokens.prompt + " en entrée, " + t.tokens.completion + " en sortie",
+      ];
+      (t.problems || []).forEach(function (p, i) { lines.push("tentative " + (i + 1) + "   rejetée : " + p.join(" ; ")); });
+      lines.push("vérification  " + (r.status === "abstained" ? "échec, abstention" : r.status === "grounded" ? "OK (identifiants, extraits mot pour mot, nombres)" : "sans objet"));
+      inner.appendChild(el("pre", "frag-trace", lines.join("\n")));
+      if (r.passages.length) {
+        var table = el("table"), thead = el("thead"), tr = el("tr");
+        ["Id", "Passage", "BM25"].forEach(function (h, n) { tr.appendChild(el("th", n > 1 ? "num" : null, h)); });
+        thead.appendChild(tr);
+        table.appendChild(thead);
+        var tbody = el("tbody");
+        r.passages.forEach(function (p) {
+          var cited = r.citations.some(function (c) { return c.id === p.id; });
+          var row = el("tr", cited ? "best" : null);
+          row.appendChild(el("td", "mono", p.id));
+          var td = el("td");
+          td.appendChild(el("div", "mono", p.doc));
+          td.appendChild(el("div", "muted frag-small", p.section));
+          row.appendChild(td);
+          row.appendChild(el("td", "num", fmt(p.score, 2)));
+          tbody.appendChild(row);
+        });
+        table.appendChild(tbody);
+        inner.appendChild(table);
+      }
+      why.appendChild(inner);
+      out.appendChild(why);
+      var rect = out.getBoundingClientRect();
+      if (rect.top > window.innerHeight * 0.8 && out.scrollIntoView) out.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function runOffline(q) {
       var useSmart = smart && (!toggle || toggle.checked);
       var r = useSmart ? smart.ask(q) : engine.ask(q);
       out.replaceChildren();

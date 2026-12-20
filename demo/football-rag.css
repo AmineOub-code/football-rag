@@ -19,3 +19,13 @@
 .frag-toggle input{margin-top:3px}
 .frag-analysis{border:1px dashed var(--line,#d0d5dd);border-radius:6px;padding:8px 10px;margin:8px 0;display:flex;flex-direction:column;gap:6px}
 .frag-analysis p{margin:0}
+
+/* optional IA mode (only when the container has data-llm-endpoint) */
+#frag-app .frag-mode{display:flex;gap:6px;flex-wrap:wrap}
+#frag-app .frag-mode button{font-family:var(--mono);font-size:13px;border:1px solid var(--line);border-radius:4px;padding:8px 10px;background:transparent;color:var(--ink);cursor:pointer;min-height:40px}
+#frag-app .frag-mode button[aria-pressed="true"]{background:var(--accent);color:var(--paper);border-color:var(--accent)}
+#frag-app .frag-mode button:disabled{opacity:.45;cursor:not-allowed}
+#frag-app .frag-notice{font-size:14px;color:var(--signal);border:1px dashed var(--signal);border-radius:6px;padding:8px 12px;margin:0}
+#frag-app .frag-verif{font-size:12.5px;margin:0}
+#frag-app .frag-verif.ok{color:var(--ok)} #frag-app .frag-verif.bad{color:var(--bad)}
+#frag-app .frag-trace{white-space:pre-wrap;word-break:break-word;font-size:12px;margin:0 0 10px}
