@@ -174,7 +174,9 @@ def _smart(cfg):
 def cmd_export(args, cfg) -> None:
     from .export import export_demo
 
-    size = export_demo(cfg, Path(args.out), Path(args.dataset))
+    extra = tuple(p for p in (EVAL_PATH.parent / "qa_v2.jsonl", EVAL_PATH.parent / "qa_v2_holdout.jsonl")
+                  if p.exists())
+    size = export_demo(cfg, Path(args.out), Path(args.dataset), extra_datasets=extra)
     print(f"{args.out} écrit ({size / 1024:.0f} Ko)")
 
 

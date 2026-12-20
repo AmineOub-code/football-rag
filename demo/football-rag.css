@@ -14,3 +14,8 @@
 #frag-app .frag-why table{font-size:14px}
 #frag-app .frag-placeholder{color:var(--muted);font-size:15px}
 #frag-app .samples button{text-align:left}
+
+.frag-toggle{display:flex;gap:8px;align-items:flex-start;cursor:pointer}
+.frag-toggle input{margin-top:3px}
+.frag-analysis{border:1px dashed var(--line,#d0d5dd);border-radius:6px;padding:8px 10px;margin:8px 0;display:flex;flex-direction:column;gap:6px}
+.frag-analysis p{margin:0}

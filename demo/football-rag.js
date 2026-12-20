@@ -3,6 +3,10 @@
  * same tokeniser (accent folding, stopwords, light stemming), same BM25 Okapi, same extractive answer
  * (sentences copied verbatim from the retrieved passages, refusal when the question is not covered).
  * Passages come from window.FRAG_DATA (football-rag-data.js), produced by the Python chunker.
+ * On top of the engine, a port of football_rag/analyzer.py + smart.py: aliases (Mbappe, PSG, les Bleus, Mondial),
+ * slang rewritten into the corpus vocabulary, metadata filters (competition, season, teams, players, date, stage),
+ * comparisons decomposed into one sub-question per entity, out-of-scope detection. The rules come from the data
+ * file (exported by Python), so both implementations apply exactly the same ones.
  * No network, no eval, no dependency: compatible with a strict Content-Security-Policy.
  */
 (function (root) {
@@ -67,13 +71,34 @@
   }
 
   // ------------------------------------------------------------------------------------------ BM25
+  // Frequent phrases are shipped as "§" + 2-character code (see football_rag/export.py): expand them once.
+  var CODE_CHARS = "0123456789abcdefghijklmnopqrstuvwxyzABCDEFGHIJKLMNOPQRSTUVWXYZ";
+  function decoder(dict) {
+    if (!dict || !dict.length) return function (s) { return s; };
+    var n = CODE_CHARS.length;
+    return function (s) {
+      return s.replace(/§(..)/g, function (_, c) { return dict[CODE_CHARS.indexOf(c[0]) * n + CODE_CHARS.indexOf(c[1])]; });
+    };
+  }
+
+  function metaOf(data, row) {
+    if (!row) return {};
+    return { type: row[0], competition: row[1] >= 0 ? data.comps[row[1]] : undefined, date: row[2] || undefined,
+      stage: row[3] || undefined, teams: row[4].map(function (i) { return data.teams[i]; }),
+      players: row[5].map(function (i) { return data.names[i]; }) };
+  }
+
   function Engine(data) {
     var p = data.params;
     this.params = p;
+    var dec = decoder(data.dict);
+    var titles = data.titles.map(dec);
+    var metas = (data.meta || []).map(function (row) { return metaOf(data, row); });
     this.chunks = data.chunks.map(function (c, n) {
-      var title = data.titles[c[0]];
-      var section = title + (c[1] ? " > " + c[1] : "");
-      return { n: n, doc: data.docs[c[0]], section: section, text: section + "\n" + c[2] };
+      var title = titles[c[0]];
+      var tail = dec(c[1]);
+      var section = title + (tail ? " > " + tail : "");
+      return { n: n, doc: data.docs[c[0]], section: section, text: section + "\n" + dec(c[2]), meta: metas[c[0]] || {} };
     });
     var t0 = now();
     var df = new Map();
@@ -188,7 +213,280 @@
     return typeof performance !== "undefined" ? performance.now() : Date.now();
   }
 
-  var api = { fold: fold, tokenize: tokenize, sentences: sentences, stem: stem, Engine: Engine };
+  // ------------------------------------------------------------------------------------------ analyzer
+  // Port of football_rag/analyzer.py. Matching on accent-folded text, word boundaries, longest match first.
+  var ALNUM = /[\p{L}\p{N}]/u;
+
+  function foldChar(ch) { return fold(ch).replace(/’/g, "'"); }
+
+  // folded text + for each folded unit, the [start, end) of the original character it comes from
+  function foldWithMap(text) {
+    var out = "", start = [], end = [], pos = 0;
+    for (var ch of text) {
+      var f = foldChar(ch);
+      out += f;
+      for (var k = 0; k < f.length; k++) { start.push(pos); end.push(pos + ch.length); }
+      pos += ch.length;
+    }
+    return { folded: out, start: start, end: end };
+  }
+
+  function findAll(pattern, text) {
+    var out = [], from = 0;
+    for (;;) {
+      var i = text.indexOf(pattern, from);
+      if (i < 0) return out;
+      var j = i + pattern.length;
+      var before = i > 0 ? text[i - 1] : " ", after = j < text.length ? text[j] : " ";
+      if (!(ALNUM.test(before) || ALNUM.test(after))) out.push([i, j]);
+      from = i + 1;
+    }
+  }
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+
+  function Analyzer(data) {
+    var cfg = data.analyzer;
+    this.cfg = cfg;
+    this.rules = cfg.rules.map(function (r) {
+      if (r.length === 2) {  // player rule: [pattern or "", name index]
+        var name = data.names[r[1]];
+        return { pattern: r[0] || foldChar(name).trim(), kind: "player", value: name };
+      }
+      return { pattern: r[0], kind: r[1], value: r[2] };
+    });
+    var rx = cfg.regex;
+    this.re = { dateLong: new RegExp(rx.date_long, "g"), dateNum: new RegExp(rx.date_num, "g"),
+      dateIso: new RegExp(rx.date_iso, "g"), season: new RegExp(rx.season, "g"), year: new RegExp(rx.year, "g") };
+  }
+
+  Analyzer.prototype.dateFr = function (iso) {
+    var p = iso.split("-").map(function (x) { return parseInt(x, 10); });
+    var mi = p[1] - 1;
+    if (mi < 0) mi += 12;  // same as Python's negative index
+    if (mi < 0 || mi >= 12 || isNaN(p[0]) || isNaN(p[2])) return null;
+    return (p[2] === 1 ? "1er" : String(p[2])) + " " + this.cfg.months_fr[mi] + " " + p[0];
+  };
+
+  Analyzer.prototype.regexSpans = function (folded) {
+    var spans = [], m, cfg = this.cfg, re = this.re;
+    re.dateLong.lastIndex = 0;
+    while ((m = re.dateLong.exec(folded))) {
+      var d = m[1] === "1er" ? 1 : parseInt(m[1], 10);
+      spans.push([m.index, m.index + m[0].length, "date", m[3] + "-" + pad2(cfg.months.indexOf(m[2]) + 1) + "-" + pad2(d)]);
+    }
+    re.dateNum.lastIndex = 0;
+    while ((m = re.dateNum.exec(folded))) {
+      var y = m[3].length === 4 ? m[3] : "20" + m[3];
+      spans.push([m.index, m.index + m[0].length, "date", y + "-" + pad2(parseInt(m[2], 10)) + "-" + pad2(parseInt(m[1], 10))]);
+    }
+    re.dateIso.lastIndex = 0;
+    while ((m = re.dateIso.exec(folded))) spans.push([m.index, m.index + m[0].length, "date", m[0]]);
+    re.season.lastIndex = 0;
+    while ((m = re.season.exec(folded))) {
+      var a = parseInt(m[1], 10), b = parseInt(m[2], 10);
+      if (b === a + 1) spans.push([m.index, m.index + m[0].length, "season", "20" + pad2(a) + "/20" + pad2(b)]);
+    }
+    re.year.lastIndex = 0;
+    while ((m = re.year.exec(folded))) spans.push([m.index, m.index + m[0].length, "year", m[1]]);
+    return spans;
+  };
+
+  function cmp(a, b) { return a < b ? -1 : a > b ? 1 : 0; }
+  function pushUnique(list, v) { if (list.indexOf(v) < 0) list.push(v); }
+
+  Analyzer.prototype.analyze = function (question) {
+    var cfg = this.cfg, fm = foldWithMap(question), folded = fm.folded;
+    var cands = [];
+    this.rules.forEach(function (r, order) {
+      findAll(r.pattern, folded).forEach(function (ij) { cands.push([ij[0], ij[1], order, r.kind, r.value]); });
+    });
+    this.regexSpans(folded).forEach(function (s) { cands.push([s[0], s[1], -1, s[2], s[3]]); });
+    cands.sort(function (x, y) { return (y[1] - y[0]) - (x[1] - x[0]) || x[0] - y[0] || x[2] - y[2]; });
+    var taken = [];
+    cands.forEach(function (c) {
+      if (taken.every(function (t) { return c[1] <= t[0] || c[0] >= t[1]; })) taken.push([c[0], c[1], c[3], c[4]]);
+    });
+    taken.sort(function (x, y) { return x[0] - y[0] || x[1] - y[1] || cmp(x[2], y[2]) || cmp(x[3], y[3]); });
+
+    var a = { question: question, canonical: question, competitions: [], teams: [], players: [], date: null,
+      stage: null, doc_type: null, out_of_scope: null, focus_team: null, comparison: null };
+    var hasL1 = taken.some(function (t) { return t[2] === "comp" && t[3] === "Ligue 1"; });
+    var years = taken.filter(function (t) { return t[2] === "year"; }).map(function (t) { return t[3]; });
+    var seasons = taken.filter(function (t) { return t[2] === "season"; });
+    var repl = [], self = this;
+    taken.forEach(function (t) {
+      var i = t[0], j = t[1], kind = t[2], value = t[3], r = null;
+      if (kind === "player") { pushUnique(a.players, value); r = value; }
+      else if (kind === "team") { pushUnique(a.teams, value); r = value; }
+      else if (kind === "comp") {
+        if (value === "Ligue 1") {
+          if (!seasons.length) cfg.competitions.slice(0, 2).forEach(function (c) { pushUnique(a.competitions, c); });
+          r = "Ligue 1";
+        } else {
+          var nxt = taken.filter(function (u) { return u[2] === "year" && u[0] >= j && u[0] - j <= 1; });
+          if (nxt.length && value.indexOf(nxt[0][3]) < 0) a.out_of_scope = value.slice(0, value.lastIndexOf(" ")) + " " + nxt[0][3];
+          pushUnique(a.competitions, value);
+          r = value;
+        }
+      } else if (kind === "season") {
+        var comp = cfg.seasons[value];
+        if (!comp) a.out_of_scope = "saison " + value;
+        else { pushUnique(a.competitions, comp); r = hasL1 ? value : "Ligue 1 " + value; }
+      } else if (kind === "date") { a.date = value; r = self.dateFr(value); }
+      else if (kind === "stage") { a.stage = value; r = value; }
+      else if (kind === "syn") { r = value; }
+      else if (kind === "oos") { a.out_of_scope = value; }
+      if (r !== null) repl.push([fm.start[i], fm.end[j - 1], r]);
+    });
+    var covered = cfg.covered_years;
+    var bad = years.filter(function (y) { return covered.indexOf(y) < 0; });
+    if (bad.length) a.out_of_scope = a.out_of_scope || "année " + bad[0];
+    if (a.date && covered.indexOf(a.date.slice(0, 4)) < 0) a.out_of_scope = a.out_of_scope || "date " + a.date;
+
+    var out = "", last = 0;
+    repl.forEach(function (x) { out += question.slice(last, x[0]) + x[2]; last = x[1]; });
+    out += question.slice(last);
+    a.canonical = out.replace(/\s+/g, " ").trim();
+
+    var has = function (list) { return list.some(function (c) { return findAll(c, folded).length > 0; }); };
+    if (a.teams.length >= 2 && cfg.scorer_cues.some(function (c) { return folded.indexOf(c) >= 0; })) {
+      for (var n = 0; n < taken.length; n++) {
+        var t = taken[n], before = folded.slice(0, t[0]);
+        if (t[2] === "team" && cfg.focus_before.some(function (f) { return before.slice(-f.length) === f; })) {
+          a.focus_team = t[3];
+          break;
+        }
+      }
+    }
+    var cue = has(cfg.comparison_cues);
+    var matchQ = Boolean(a.date || a.stage) || has(cfg.match_cues);
+    var metric = "buts";
+    for (var q = 0; q < cfg.metrics.length; q++) if (folded.indexOf(cfg.metrics[q][0]) >= 0) { metric = cfg.metrics[q][1]; break; }
+    if (cue && a.players.length >= 2) a.comparison = { kind: "player", entities: a.players.slice(), metric: metric };
+    else if (cue && a.teams.length >= 2 && !matchQ && a.competitions.length) {
+      a.comparison = { kind: "team", entities: a.teams.slice(), metric: metric };
+    }
+    if (a.date || a.stage || (a.teams.length >= 2 && !a.comparison)) a.doc_type = "match";
+    else if (a.players.length && !a.comparison && !matchQ) a.doc_type = "player";
+    else if (a.teams.length === 1 && !a.players.length && !matchQ) a.doc_type = "team";
+    return a;
+  };
+
+  // same keys and order as Analysis.filters() in Python: only the non-empty ones
+  function filtersOf(a) {
+    var f = {};
+    ["competitions", "teams", "players", "date", "stage", "doc_type", "out_of_scope", "focus_team"].forEach(function (k) {
+      var v = a[k];
+      if (v && (!Array.isArray(v) || v.length)) f[k] = v;
+    });
+    return f;
+  }
+
+  // ------------------------------------------------------------------------------------------ domain layer
+  // Port of football_rag/smart.py: BM25 on the rewrite, hard metadata filters, preferred document type,
+  // comparisons decomposed, the other team's goals removed for "who scored FOR team X" questions.
+  function compatible(meta, a) {
+    if (!meta || !meta.type) return true;
+    var t = meta.type;
+    if (a.competitions.length && a.competitions.indexOf(meta.competition) < 0) return false;
+    if (a.date && (t !== "match" || meta.date !== a.date)) return false;
+    if (a.stage && t === "match" && meta.stage !== a.stage) return false;
+    var teams = meta.teams || [];
+    if (a.teams.length && !a.comparison) {
+      if (t === "match" && !a.teams.slice(0, 2).every(function (x) { return teams.indexOf(x) >= 0; })) return false;
+      if ((t === "team" || t === "player") && !teams.some(function (x) { return a.teams.indexOf(x) >= 0; })) return false;
+    }
+    if (a.players.length) {
+      var names = meta.players || [];
+      var any = names.some(function (x) { return a.players.indexOf(x) >= 0; });
+      if ((t === "player" || t === "match") && !any) return false;
+    }
+    return true;
+  }
+
+  function hard(a) { return Boolean(a.date || a.competitions.length || a.teams.length >= 2 || a.players.length); }
+
+  function Smart(engine, data) {
+    this.engine = engine;
+    this.analyzer = new Analyzer(data);
+    this.subq = data.analyzer.subquestions;
+  }
+
+  Smart.prototype.analyze = function (q) { return this.analyzer.analyze(q); };
+
+  Smart.prototype.rank = function (a, k) {
+    var scores = this.engine.scores(a.canonical), chunks = this.engine.chunks, ranked = [];
+    for (var i = 0; i < chunks.length; i++) {
+      var s = scores[i];
+      if (s <= 0 || !compatible(chunks[i].meta, a)) continue;
+      ranked.push([a.doc_type && chunks[i].meta.type === a.doc_type ? 0 : 1, -s, i]);
+    }
+    if (!ranked.length && !hard(a)) {
+      for (var j = 0; j < chunks.length; j++) if (scores[j] > 0) ranked.push([1, -scores[j], j]);
+    }
+    ranked.sort(function (x, y) { return x[0] - y[0] || x[1] - y[1] || x[2] - y[2]; });
+    return ranked.slice(0, k).map(function (r) { return { chunk: chunks[r[2]], score: -r[1] }; });
+  };
+
+  Smart.prototype.focus = function (hits, a) {
+    if (!a.focus_team) return hits;
+    var others = a.teams.filter(function (t) { return t !== a.focus_team; }).map(function (t) { return fold("pour " + t); });
+    return hits.map(function (h) {
+      var cut = h.chunk.text.indexOf("\n"), head = h.chunk.text.slice(0, cut), lines = h.chunk.text.slice(cut + 1).split("\n");
+      var kept = lines.filter(function (ln) { var f = fold(ln); return !others.some(function (o) { return f.indexOf(o) >= 0; }); });
+      if (kept.length === lines.length) return h;
+      var chunk = Object.assign({}, h.chunk, { text: head + "\n" + kept.join("\n") });
+      return { chunk: chunk, score: h.score };
+    });
+  };
+
+  Smart.prototype.subquestions = function (a) {
+    var kind = a.comparison.kind, tpl = this.subq[kind + "|" + a.comparison.metric] || this.subq[kind + "|buts"];
+    var comp = a.competitions.length === 1 ? " en " + a.competitions[0] : "";
+    return a.comparison.entities.map(function (e) { return tpl.replace("{e}", e).replace("{c}", comp); });
+  };
+
+  Smart.prototype.retrieve = function (q, k) {
+    var a = this.analyze(q), self = this;
+    if (a.out_of_scope) return [];
+    if (a.comparison) {
+      var hits = [];
+      this.subquestions(a).forEach(function (sub) { hits = hits.concat(self.rank(self.analyze(sub), 1)); });
+      return hits;
+    }
+    return this.rank(a, k || this.engine.params.top_k);
+  };
+
+  Smart.prototype.ask = function (q) {
+    var t0 = now(), a = this.analyze(q), self = this, res;
+    if (a.out_of_scope) {
+      res = { status: "refused", answer: "Hors du corpus : " + a.out_of_scope + ".", citations: [], scored: [], hits: [] };
+    } else if (a.comparison) {
+      var parts = this.subquestions(a).map(function (sub) { return self.ask(sub); });
+      var ok = parts.every(function (p) { return p.status === "grounded"; });
+      var hits = [], cites = [];
+      parts.forEach(function (p) {
+        p.citations.forEach(function (c) { cites.push(Object.assign({}, c, { source: hits.length + c.source })); });
+        hits = hits.concat(p.hits);
+      });
+      res = ok ? { status: "grounded", answer: parts.map(function (p) { return p.answer; }).join(" "), citations: cites,
+        scored: [], hits: hits, parts: parts }
+        : { status: "refused", answer: "Une des comparaisons n'est pas couverte par le corpus.", citations: [], scored: [],
+          hits: hits, parts: parts };
+    } else {
+      var h = this.focus(this.rank(a, this.engine.params.top_k), a);
+      res = this.engine.answer(a.canonical, h);
+      res.hits = h;
+    }
+    res.analysis = a;
+    res.terms = Array.from(new Set(tokenize(a.canonical)));
+    res.ms = now() - t0;
+    return res;
+  };
+
+  var api = { fold: fold, tokenize: tokenize, sentences: sentences, stem: stem, Engine: Engine, Analyzer: Analyzer,
+    Smart: Smart, filtersOf: filtersOf, decoder: decoder };
 
   // ------------------------------------------------------------------------------------------ UI
   function el(tag, cls, text) {
@@ -216,13 +514,32 @@
 
   function fmt(x, d) { return x.toFixed(d).replace(".", ","); }
 
+  var FILTER_LABELS = { competitions: "compétition", teams: "équipes", players: "joueurs", date: "date", stage: "phase",
+    doc_type: "type de document", focus_team: "équipe ciblée" };
+  var DOC_TYPES = { match: "match", player: "joueur", team: "équipe", competition: "compétition" };
+
   function mount(app, data) {
     var engine = new Engine(data);
+    var smart = data.analyzer ? new Smart(engine, data) : null;
     var form = app.querySelector("#frag-form"), input = app.querySelector("#frag-q");
     var samples = app.querySelector("#frag-samples"), out = app.querySelector("#frag-out");
     var stats = app.querySelector("#frag-stats");
     stats.textContent = engine.chunks.length + " passages de " + data.docs.length + " documents indexés en " +
-      Math.max(1, Math.round(engine.indexMs)) + " ms dans votre navigateur.";
+      Math.max(1, Math.round(engine.indexMs)) + " ms dans votre navigateur" +
+      (smart ? ", " + smart.analyzer.rules.length + " règles d'analyse (alias, argot, phases, hors corpus)." : ".");
+    // toggle: football analyzer on (default) or the bare engine, to compare both on the same question
+    var toggle = null;
+    if (smart) {
+      var lab = el("label", "lbl frag-toggle");
+      toggle = el("input");
+      toggle.type = "checkbox";
+      toggle.checked = true;
+      toggle.id = "frag-smart";
+      lab.appendChild(toggle);
+      lab.appendChild(document.createTextNode(" Analyseur football (alias, argot, filtres, comparaisons). Décochez pour voir le moteur seul."));
+      form.parentNode.insertBefore(lab, form.nextSibling);
+      toggle.addEventListener("change", function () { if (input.value.trim()) run(input.value.trim()); });
+    }
     (data.suggestions || []).forEach(function (q) {
       var b = el("button", null, q);
       b.type = "button";
@@ -242,15 +559,36 @@
       box.hidden = false;
     }
 
+    function analysisBox(a) {
+      var box = el("div", "frag-analysis");
+      var line = el("p", "frag-small");
+      line.appendChild(el("span", "muted", "Question comprise comme : "));
+      line.appendChild(el("span", "mono", a.canonical));
+      box.appendChild(line);
+      var f = filtersOf(a), chips = el("div", "chips");
+      Object.keys(f).forEach(function (k) {
+        if (k === "out_of_scope") return;
+        var v = f[k];
+        if (k === "doc_type") v = DOC_TYPES[v] || v;
+        chips.appendChild(el("span", "chip", (FILTER_LABELS[k] || k) + " : " + (Array.isArray(v) ? v.join(", ") : v)));
+      });
+      if (a.comparison) chips.appendChild(el("span", "chip", "comparaison : une sous-question par " +
+        (a.comparison.kind === "player" ? "joueur" : "équipe")));
+      if (chips.childNodes.length) box.appendChild(chips);
+      return box;
+    }
+
     function run(q) {
-      var r = engine.ask(q);
+      var useSmart = smart && (!toggle || toggle.checked);
+      var r = useSmart ? smart.ask(q) : engine.ask(q);
       out.replaceChildren();
       var head = el("div", "frag-head");
       var pill = el("span", "pill " + (r.status === "grounded" ? "ok" : "warn"),
         r.status === "grounded" ? "réponse sourcée" : "refus");
       head.appendChild(pill);
-      head.appendChild(el("span", "mono muted frag-ms", fmt(r.ms, 1) + " ms"));
+      head.appendChild(el("span", "mono muted frag-ms", (useSmart ? "analyseur + moteur · " : "moteur seul · ") + fmt(r.ms, 1) + " ms"));
       out.appendChild(head);
+      if (useSmart) out.appendChild(analysisBox(r.analysis));
       if (r.status === "grounded") {
         out.appendChild(el("p", "frag-answer", r.answer));
         var cites = el("div", "chips frag-cites"), box = el("div", "frag-src"), buttons = [];
@@ -268,6 +606,9 @@
         out.appendChild(cites);
         out.appendChild(box);
         showSource(box, r.citations[0], r.terms, buttons, buttons[0]);
+      } else if (useSmart && r.analysis.out_of_scope) {
+        out.appendChild(el("p", "frag-answer", "Hors du corpus (" + r.analysis.out_of_scope + ") : le corpus couvre le PSG en " +
+          "Ligue 1 2021/2022 et 2022/2023, la Coupe du monde 2022 et l'Euro 2024. Je préfère ne rien affirmer plutôt qu'inventer."));
       } else {
         out.appendChild(el("p", "frag-answer",
           "Je ne trouve pas la réponse dans le corpus : je préfère ne rien affirmer plutôt qu'inventer."));

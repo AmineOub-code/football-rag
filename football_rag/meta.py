@@ -38,19 +38,23 @@ def _is_front_matter_chunk(chunk) -> bool:
     return chunk.section == chunk.doc and body.lstrip().startswith("---")
 
 
-def attach_metadata(rag, metadata: dict[str, dict]) -> None:
-    """Drop front-matter chunks (if the engine indexed them) and attach metadata to every chunk, in place."""
+def rebuild_index(rag, chunks: list) -> None:
+    """Replace the pipeline's passages and rebuild its index and answerer with the same settings, in place."""
     from grounded_rag.embeddings import make_embedder
     from grounded_rag.llm import make_llm
     from grounded_rag.retriever import HybridRetriever
 
+    rag.chunks = chunks
+    r = rag.cfg["retrieval"]
+    rag.retriever = HybridRetriever(rag.chunks, make_embedder(rag.cfg["embedder"]), r["mode"], r["rrf_k"])
+    rag.llm = make_llm(rag.cfg["llm"], idf=rag.retriever.bm25.idf_map())
+
+
+def attach_metadata(rag, metadata: dict[str, dict]) -> None:
+    """Drop front-matter chunks (if the engine indexed them) and attach metadata to every chunk, in place."""
     dirty = any(_is_front_matter_chunk(c) for c in rag.chunks)
-    if dirty:
-        rag.chunks = [c for c in rag.chunks if not _is_front_matter_chunk(c)]
     for c in rag.chunks:
         if not getattr(c, "meta", None):
             c.meta = dict(metadata.get(c.doc, {}))
     if dirty:  # rebuild the index on the clean chunks, with the same settings
-        r = rag.cfg["retrieval"]
-        rag.retriever = HybridRetriever(rag.chunks, make_embedder(rag.cfg["embedder"]), r["mode"], r["rrf_k"])
-        rag.llm = make_llm(rag.cfg["llm"], idf=rag.retriever.bm25.idf_map())
+        rebuild_index(rag, [c for c in rag.chunks if not _is_front_matter_chunk(c)])

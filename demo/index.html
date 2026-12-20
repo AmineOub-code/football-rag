@@ -28,7 +28,7 @@
           </form>
           <div class="lbl">Exemples, dont des questions hors corpus :</div>
           <div class="samples" id="frag-samples" aria-label="Questions à essayer"></div>
-          <p class="lbl">Tout tourne dans votre navigateur : recherche BM25 et réponse extractive, sans LLM. Chaque phrase de la réponse est copiée d'un passage du corpus ; si la question n'est pas couverte, le système refuse.</p>
+          <p class="lbl">Tout tourne dans votre navigateur, sans LLM : un analyseur football réécrit la question (alias, argot, compétitions, dates) et filtre les documents, puis recherche BM25 et réponse extractive. Chaque phrase de la réponse est copiée d'un passage du corpus ; si la question n'est pas couverte, le système refuse.</p>
           <p class="lbl mono" id="frag-stats" aria-live="polite"></p>
         </div>
         <div class="frag-out" id="frag-out" aria-live="polite">
@@ -38,7 +38,7 @@
     </div>
   </div>
   <!-- FRAG-SNIPPET:END -->
-  <p class="lbl">Données : StatsBomb Open Data (https://github.com/statsbomb/open-data). Limite connue : la recherche est lexicale, une question formulée avec d'autres mots que le corpus peut être refusée ou mal comprise.</p>
+  <p class="lbl">Données : StatsBomb Open Data (https://github.com/statsbomb/open-data). Limite connue : l'analyseur couvre les alias, l'argot et les tournures courantes ; une formulation qu'il ne connaît pas retombe sur la recherche lexicale et peut être refusée.</p>
 </main>
 <script src="football-rag-data.js"></script>
 <script src="football-rag.js"></script>
