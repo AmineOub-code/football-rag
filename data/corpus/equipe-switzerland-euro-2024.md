@@ -1,0 +1,25 @@
+# Suisse · Euro 2024
+
+## Bilan de Suisse en Euro 2024
+Suisse a joué 5 matchs en Euro 2024 : 2 victoires, 3 nuls et 0 défaite (après prolongations, hors tirs au but).
+
+## Buts marqués et encaissés par Suisse en Euro 2024
+Suisse a marqué 8 buts et en a encaissé 4 en Euro 2024.
+
+## xG de Suisse en Euro 2024
+Suisse a créé 5,35 xG et en a concédé 4,68 en Euro 2024.
+
+## Parcours de Suisse en Euro 2024
+Dernier match de Suisse en Euro 2024 : Quarts de finale.
+
+## Meilleurs buteurs de Suisse en Euro 2024
+Meilleurs buteurs de Suisse en Euro 2024 : Breel Embolo (2 buts), Dan Ndoye (1 but), Kwadwo Duah (1 but), Michel Aebischer (1 but), Remo Freuler (1 but).
+
+## Résultats de Suisse en Euro 2024
+Phase de groupes (15 juin 2024) : Hongrie 1 - 3 Suisse.
+Phase de groupes (19 juin 2024) : Écosse 1 - 1 Suisse.
+Phase de groupes (23 juin 2024) : Suisse 1 - 1 Allemagne.
+Huitièmes de finale (29 juin 2024) : Suisse 2 - 0 Italie.
+Quarts de finale (6 juillet 2024) : Angleterre 1 - 1 Suisse, Angleterre vainqueur aux tirs au but (5 - 3).
+
+_Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data)._

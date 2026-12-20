@@ -1,0 +1,25 @@
+# Coupe du monde 2022 · vue d'ensemble
+
+## Couverture des données Coupe du monde 2022
+Les données ouvertes StatsBomb de Coupe du monde 2022 contiennent les 64 matchs de la compétition.
+
+## Vainqueur de la Coupe du monde 2022
+Argentine a remporté la Coupe du monde 2022 en battant France en finale.
+Finale de la Coupe du monde 2022 (18 décembre 2022) : Argentine 3 - 3 France, Argentine vainqueur aux tirs au but (4 - 2).
+
+## Nombre de buts en Coupe du monde 2022
+Les 64 matchs de Coupe du monde 2022 présents dans les données comptent 172 buts au total.
+
+## Meilleurs buteurs Coupe du monde 2022
+1. Kylian Mbappé (France) : 8 buts pour 4,23 xG en Coupe du monde 2022.
+2. Lionel Messi (Argentine) : 7 buts pour 6,03 xG en Coupe du monde 2022.
+3. Julián Álvarez (Argentine) : 4 buts pour 1,91 xG en Coupe du monde 2022.
+4. Olivier Giroud (France) : 4 buts pour 3,04 xG en Coupe du monde 2022.
+5. Bukayo Saka (Angleterre) : 3 buts pour 0,58 xG en Coupe du monde 2022.
+6. Cody Gakpo (Pays-Bas) : 3 buts pour 0,56 xG en Coupe du monde 2022.
+7. Enner Valencia (Équateur) : 3 buts pour 1,92 xG en Coupe du monde 2022.
+8. Gonçalo Ramos (Portugal) : 3 buts pour 1,67 xG en Coupe du monde 2022.
+9. Marcus Rashford (Angleterre) : 3 buts pour 1,38 xG en Coupe du monde 2022.
+10. Richarlison (Brésil) : 3 buts pour 1,62 xG en Coupe du monde 2022.
+
+_Source des données : StatsBomb Open Data (https://github.com/statsbomb/open-data)._
