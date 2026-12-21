@@ -563,11 +563,12 @@
     // ---- optional IA mode (LLM behind a same-origin endpoint, e.g. the portfolio's /api/rag).
     // Enabled only when the container declares data-llm-endpoint; the standalone demo stays 100 % offline.
     var endpoint = app.getAttribute("data-llm-endpoint");
+    var llmName = "LLM"; // nom du fournisseur renvoyé par le serveur (Groq, Mistral…)
     var mode = "offline", llmOk = false, history = [], busy = false;
     var btnLlm = null, btnOff = null, notice = null, live = app.querySelector(".bench-head .live");
     var desc = app.querySelector("#frag-modedesc"), submit = form.querySelector("button[type=submit]");
     var DESC = {
-      llm: "Mode IA : l'analyseur football et la recherche BM25 retrouvent les passages, Mistral rédige la réponse à partir d'eux seuls, puis le serveur vérifie chaque citation (extrait copié mot pour mot) et chaque nombre. Sinon, le système s'abstient.",
+      llm: function () { return "Mode IA : l'analyseur football et la recherche BM25 retrouvent les passages, un LLM (" + llmName + ") rédige la réponse à partir d'eux seuls, puis le serveur vérifie chaque citation (extrait copié mot pour mot) et chaque nombre. Sinon, le système s'abstient."; },
       offline: "Mode hors ligne : tout tourne dans votre navigateur, analyseur football, recherche BM25 et réponse extractive, sans LLM. Chaque phrase de la réponse est copiée d'un passage du corpus ; si la question n'est pas couverte, le système refuse.",
     };
     function setMode(m) {
@@ -576,8 +577,8 @@
         btnLlm.setAttribute("aria-pressed", String(m === "llm"));
         btnOff.setAttribute("aria-pressed", String(m === "offline"));
       }
-      if (live && endpoint) live.textContent = m === "llm" ? "IA Mistral · citations vérifiées" : "tout dans le navigateur";
-      if (desc && endpoint) desc.textContent = DESC[m];
+      if (live && endpoint) live.textContent = m === "llm" ? "IA " + llmName + " · citations vérifiées" : "tout dans le navigateur";
+      if (desc && endpoint) desc.textContent = typeof DESC[m] === "function" ? DESC[m]() : DESC[m];
     }
     function setLlmAvailable(ok, why) {
       llmOk = ok;
@@ -591,7 +592,7 @@
       notice = el("p", "frag-notice");
       modeBar.setAttribute("role", "group");
       modeBar.setAttribute("aria-label", "Mode de réponse");
-      btnLlm = el("button", null, "IA (Mistral)");
+      btnLlm = el("button", null, "IA (LLM)");
       btnOff = el("button", null, "Hors ligne (BM25 extractif)");
       [btnLlm, btnOff].forEach(function (b) { b.type = "button"; modeBar.appendChild(b); });
       notice.hidden = true;
@@ -605,7 +606,10 @@
       fetch(endpoint, { method: "GET", headers: { Accept: "application/json" }, credentials: "same-origin" })
         .then(function (r) { return r.ok ? r.json() : null; })
         .then(function (j) {
-          if (j && j.ok) { setLlmAvailable(true); setMode("llm"); } else setLlmAvailable(false, "non configuré");
+          if (j && j.ok) {
+            if (j.name) { llmName = String(j.name); btnLlm.textContent = "IA (" + llmName + ")"; }
+            setLlmAvailable(true); setMode("llm");
+          } else setLlmAvailable(false, "non configuré");
         })
         .catch(function () { setLlmAvailable(false, "pas de serveur"); });
     }
@@ -649,9 +653,9 @@
 
 
     var REASONS = {
-      no_key: "clé Mistral non configurée", origin: "origine refusée", rate_limit: "trop de questions en une minute",
+      no_key: "clé API du LLM non configurée", origin: "origine refusée", rate_limit: "trop de questions en une minute",
       ip_daily_limit: "quota quotidien atteint pour vous", daily_limit: "quota quotidien du site atteint",
-      timeout: "Mistral n'a pas répondu à temps", llm_rate_limit: "Mistral est saturé", llm_error: "erreur de Mistral",
+      timeout: "le LLM n'a pas répondu à temps", llm_rate_limit: "le LLM est saturé", llm_error: "erreur du LLM",
       network: "serveur injoignable",
     };
 
@@ -675,7 +679,7 @@
       var head = el("div", "frag-head");
       head.appendChild(el("span", "pill info", "IA en cours"));
       out.appendChild(head);
-      out.appendChild(el("p", "frag-placeholder", "Analyse de la question, recherche des passages, puis rédaction et vérification de la réponse par Mistral…"));
+      out.appendChild(el("p", "frag-placeholder", "Analyse de la question, recherche des passages, puis rédaction et vérification de la réponse par " + llmName + "…"));
       var done = function () { busy = false; submit.disabled = false; };
       fetch(endpoint, {
         method: "POST", credentials: "same-origin",
@@ -710,7 +714,7 @@
       var head = el("div", "frag-head");
       var label = r.status === "grounded" ? ["ok", "réponse IA vérifiée"] : r.status === "abstained" ? ["bad", "abstention"] : ["warn", "refus"];
       head.appendChild(el("span", "pill " + label[0], label[1]));
-      head.appendChild(el("span", "mono muted frag-ms", "analyseur + Mistral · " + fmt((r.trace.totalMs || 0) / 1000, 1) + " s"));
+      head.appendChild(el("span", "mono muted frag-ms", "analyseur + " + llmName + " · " + fmt((r.trace.totalMs || 0) / 1000, 1) + " s"));
       out.appendChild(head);
       if (a) out.appendChild(analysisBox(a));
       if (r.status === "grounded") {
