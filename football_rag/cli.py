@@ -42,13 +42,15 @@ def cmd_build(args, cfg) -> None:
     manifest = build_corpus(raw, Path(args.out))
     items = build_eval(manifest)
     write_eval(items, Path(args.eval_out))
-    from .evalset_v2 import UNANSWERABLE_HOLDOUT, build_eval_v2, write_eval_v2
+    from .evalset_v2 import UNANSWERABLE_HOLDOUT, build_eval_v2, without_seen, write_eval_v2
 
     entities = json.loads((Path(args.out).parent / "entities.json").read_text(encoding="utf-8"))
     eval_dir = Path(args.eval_out).parent
-    write_eval_v2(build_eval_v2(manifest, items, Path(args.out), entities), eval_dir / "qa_v2.jsonl")
-    write_eval_v2(build_eval_v2(manifest, [], Path(args.out), entities, seed=2027,
-                                unanswerable=UNANSWERABLE_HOLDOUT, prefix="ho"), eval_dir / "qa_v2_holdout.jsonl")
+    dev = build_eval_v2(manifest, items, Path(args.out), entities)
+    write_eval_v2(dev, eval_dir / "qa_v2.jsonl")
+    holdout = build_eval_v2(manifest, [], Path(args.out), entities, seed=2027, unanswerable=UNANSWERABLE_HOLDOUT,
+                            prefix="ho")
+    write_eval_v2(without_seen(holdout, dev), eval_dir / "qa_v2_holdout.jsonl")
     n_docs = len(list(Path(args.out).glob("*.md")))
     print(f"{n_docs} documents écrits dans {args.out} en {time.perf_counter() - t0:.1f} s · "
           f"{len(items)} questions d'évaluation dans {args.eval_out}")

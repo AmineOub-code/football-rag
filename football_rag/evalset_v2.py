@@ -243,6 +243,12 @@ def build_eval_v2(manifest: dict, v1: list[dict], corpus_dir: Path, entities: di
     return items
 
 
+def without_seen(holdout: list[dict], dev: list[dict]) -> list[dict]:
+    """Held-out questions that are not in the development set (some templates draw nothing at random)."""
+    seen = {it["question"] for it in dev}
+    return [it for it in holdout if it["question"] not in seen]
+
+
 def write_eval_v2(items: list[dict], path: Path) -> None:
     path.parent.mkdir(parents=True, exist_ok=True)
     path.write_text("".join(json.dumps(it, ensure_ascii=False) + "\n" for it in items), encoding="utf-8")

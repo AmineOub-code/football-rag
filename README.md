@@ -125,9 +125,9 @@ document attendu) :
   seul, argot (« pions », « planté »), « Mondial » / « Euro » / « L1 21/22 », sans accents, comparaisons, questions
   temporelles (date, minute d'un but, score à la pause), remplacements et expulsions, et 18 pièges hors corpus
   (Ligue des champions, Mondial 2018, Ligue 1 2023/2024, Benzema au Mondial 2022, Lens - Lille…).
-- **jeu réservé** (`data/eval/qa_v2_holdout.jsonl`, 78 questions) : mêmes gabarits que la v2 mais autres matchs,
-  joueurs, équipes et surnoms (autre graine), plus 12 pièges écrits avant toute mesure. **Jamais utilisé pour
-  régler l'analyseur.**
+- **jeu réservé** (`data/eval/qa_v2_holdout.jsonl`, 71 questions) : mêmes gabarits que la v2 mais autres matchs,
+  joueurs, équipes et surnoms (autre graine), plus 12 pièges écrits avant toute mesure. Aucune question commune avec
+  les jeux v1 et v2 : sept doublons, présents dans une première version, ont été retirés (un test le garantit).
 
 ### Moteur seul vs analyseur football (`reports/eval_v2_offline.md`)
 
@@ -137,11 +137,11 @@ Même corpus, même index BM25, même réponse extractive dans les deux colonnes
 |---|---|---|---|---|
 | v1 (62) | 88 % → **100 %** | 100 % → 100 % | 86 % → 100 % | 0,72 → 0,78 |
 | v2, nouvelles questions (84) | 30 % → **100 %** | 83 % → 100 % | 52 % → 95 % | 0,48 → 0,81 |
-| **Jeu réservé (78)** | **27 % → 98 %** | **83 % → 100 %** | 56 % → 98 % | 0,50 → 0,84 |
+| **Jeu réservé (71)** | **29 % (17/59) → 98 % (58/59)** | **83 % (10/12) → 100 % (12/12)** | 58 % → 98 % | 0,51 → 0,84 |
 
 Sur le jeu réservé, par catégorie (réponses correctes, avant → après) : argot et nom seul 0 % → 100 %, scores avec
 surnoms 0 % → 100 %, buteurs 0 % → 83 %, xG reformulés 0 % → 100 %, bilans d'équipe 20 % → 100 %, comparaisons
-25 % → 100 %, questions temporelles 50 % → 100 %, remplacements et expulsions 67 % → 100 %.
+25 % → 100 %, questions temporelles 57 % → 100 %, remplacements et expulsions 67 % → 100 %.
 
 ### Moteur seul sur la v1 (`reports/eval_offline.md`)
 
@@ -166,10 +166,12 @@ rattrape largement cette perte (Recall@3 de 100 % sur la v1). Latence médiane :
 ### Ce que disent ces chiffres, sans les embellir
 
 - **Le 100 % de la v2 est optimiste** : l'analyseur a été mis au point en lisant les échecs de ce jeu. Le chiffre à
-  retenir est celui du **jeu réservé (98 %)**, mesuré sur des matchs, joueurs et surnoms que je n'avais pas regardés.
+  retenir est celui du **jeu réservé (58 sur 59, soit 98 %)**, mesuré sur des questions absentes du réglage. Il s'agit
+  de réponses copiées du corpus, sans LLM.
 - **Le jeu réservé reprend les gabarits de la v2.** Il mesure la généralisation à d'autres entités et surnoms, pas
   à des formulations entièrement nouvelles : une tournure que les règles ne connaissent pas retombe sur la recherche
-  lexicale, qui reste fragile (27 % sur ces questions sans l'analyseur).
+  lexicale, qui reste fragile (29 % sur ces questions sans l'analyseur). À titre indicatif, sur 16 questions tournées
+  autrement, posées une seule fois, 8 réponses étaient justes : **le 98 % ne vaut que pour les tournures prévues.**
 - **Le seul échec du jeu réservé est une vraie ambiguïté** : Maroc - Croatie s'est joué deux fois au Mondial 2022
   (0 - 0 en poules, 2 - 1 pour la troisième place) et la question ne précise pas lequel.
 - **Le refus hors corpus passe à 100 %** parce que l'analyseur connaît la couverture du corpus (compétitions,
@@ -208,7 +210,7 @@ football_rag/
   cli.py        football-rag build | ask | search | eval | eval-v2 | export-demo
 demo/           démo navigateur : index.html, football-rag.js (moteur + interface), données, styles
 data/corpus/    302 documents générés · data/entities.json : alias
-data/eval/      qa.jsonl (v1, 62) · qa_v2.jsonl (146) · qa_v2_holdout.jsonl (78, réservé)
+data/eval/      qa.jsonl (v1, 62) · qa_v2.jsonl (146) · qa_v2_holdout.jsonl (71, réservé)
 tests/          pytest (corpus, analyseur, couche métier, pipeline, CLI, export) + tests/js (portage JS contre Python)
 reports/        rapports d'évaluation hors ligne (v1, v2 avant/après)
 ```

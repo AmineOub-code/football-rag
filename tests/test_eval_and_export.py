@@ -56,7 +56,7 @@ def test_eval_v2_sets_are_consistent_with_the_corpus():
     for name in ("qa_v2.jsonl", "qa_v2_holdout.jsonl"):
         ds = load_dataset(EVAL_PATH.parent / name)
         new = [d for d in ds if d.get("version") == 2]
-        assert sum(d["answerable"] for d in new) >= 60 and sum(not d["answerable"] for d in new) >= 12
+        assert sum(d["answerable"] for d in new) >= 55 and sum(not d["answerable"] for d in new) >= 12
         for d in new:
             for t in d["targets"]:
                 assert (CORPUS_DIR / t["doc"]).exists(), d["id"]
@@ -64,6 +64,16 @@ def test_eval_v2_sets_are_consistent_with_the_corpus():
                             for t in d["targets"])
             for k in d["keywords"]:  # every expected answer (or one of its wordings) is in the expected documents
                 assert any(fold(x) in body for x in ([k] if isinstance(k, str) else k)), d["id"]
+
+
+def test_holdout_shares_no_question_with_the_development_sets():
+    from football_rag.evalset_v2 import without_seen
+
+    def questions(name):
+        return {" ".join(fold(d["question"]).split()) for d in load_dataset(EVAL_PATH.parent / name)}
+
+    assert not questions("qa_v2_holdout.jsonl") & (questions("qa_v2.jsonl") | questions("qa.jsonl"))
+    assert without_seen([{"question": "a"}, {"question": "b"}], [{"question": "a"}]) == [{"question": "b"}]
 
 
 def test_cli_eval_v2_writes_report(tmp_path, capsys):

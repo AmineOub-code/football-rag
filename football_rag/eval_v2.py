@@ -159,10 +159,11 @@ Deux jeux de questions, mêmes corpus, index BM25 et réponse extractive (ground
 
 1. **Jeu de développement** `data/eval/qa_v2.jsonl` : les 62 questions v1 + 84 nouvelles. L'analyseur a été mis au
    point en regardant les échecs de ce jeu : ses scores « après » sont optimistes.
-2. **Jeu réservé** `data/eval/qa_v2_holdout.jsonl` : 66 questions tirées avec une autre graine (autres matchs,
-   joueurs, équipes et surnoms) + 12 pièges hors corpus écrits avant toute mesure. Évalué une fois, sans retouche
-   ensuite. Limite : les gabarits de questions sont les mêmes que ceux du jeu de développement, donc il mesure la
-   généralisation à d'autres entités et surnoms, pas à des formulations entièrement nouvelles.
+2. **Jeu réservé** `data/eval/qa_v2_holdout.jsonl` : 59 questions tirées avec une autre graine (autres matchs,
+   joueurs, équipes et surnoms) + 12 pièges hors corpus écrits avant toute mesure. Sept questions identiques à celles
+   du jeu de développement ont été retirées après la première mesure (score avant retrait : 65 / 66). Limite : les
+   gabarits de questions sont les mêmes que ceux du jeu de développement, donc il mesure la généralisation à d'autres
+   entités et surnoms, pas à des formulations entièrement nouvelles.
 
 Reproduire : `football-rag eval-v2 --out reports/eval_v2_offline.md`.
 """
@@ -175,7 +176,7 @@ def main(dataset: Path, holdout: Path | None, out: Path | None) -> dict:
     if holdout and holdout.exists():
         ho = evaluate(holdout)
         reports["holdout"] = ho
-        parts.append(to_markdown(ho, "## 2. Jeu réservé (jamais utilisé pour régler l'analyseur)")
+        parts.append(to_markdown(ho, "## 2. Jeu réservé (aucune question commune avec le jeu de développement)")
                      .replace("\n## ", "\n### "))
     md = "\n".join(parts)
     print(md)
