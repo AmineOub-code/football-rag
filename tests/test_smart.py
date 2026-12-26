@@ -40,3 +40,36 @@ def test_focus_team_quotes_the_right_scorer(rag):
 ])
 def test_out_of_scope_is_refused(rag, question):
     assert rag.ask(question).status == "refused"
+
+
+@pytest.mark.parametrize("question, first, absent", [
+    ("Qui est le meilleur buteur de l'Euro 2024 ?", ["Cody Gakpo", "Harry Kane", "Jamal Musiala"], "Embolo"),
+    ("Qui a marqué le plus de buts à la Coupe du monde 2022 ?", ["Kylian Mbappé (France) : 8 buts"], "Messi"),
+    ("Quel joueur a planté le plus de pions au Mondial ?", ["Kylian Mbappé (France) : 8 buts"], "Messi"),
+    ("Mbappé est-il le meilleur buteur du Mondial ?", ["Kylian Mbappé (France) : 8 buts"], "Messi"),
+    ("Meilleur buteur du PSG en Ligue 1 2021/2022 ?", ["Kylian Mbappé (22 buts)"], "Bouanga"),
+])
+def test_top_scorer_comes_from_the_ranking(rag, question, first, absent):
+    ans = rag.ask(question)
+    assert ans.status == "grounded" and all(f in ans.answer for f in first) and absent not in ans.answer
+    assert "Meilleurs buteurs" in ans.citations[0].section
+
+
+@pytest.mark.parametrize("question", [
+    "Qui est le meilleur buteur ?",  # which competition?
+    "Qui est le meilleur buteur de Ligue 1 2021/2022 ?",  # only the matches of PSG are covered
+    "Qui a marqué le plus de penaltys au Mondial ?",
+    "Quelle équipe a marqué le plus de buts au Mondial ?",
+    "Qui est le meilleur passeur du Mondial ?",
+])
+def test_rankings_that_the_corpus_does_not_contain_are_refused(rag, question):
+    assert rag.ask(question).status == "refused"
+
+
+@pytest.mark.parametrize("question, expected", [
+    ("Contre qui la France a perdu en demi-finale de l'Euro ?", "Espagne 2 - 1 France"),
+    ("Contre qui l'Argentine a gagné en finale du Mondial ?", "Argentine 3 - 3 France, Argentine vainqueur"),
+])
+def test_opponent_question_gives_the_result_of_the_match(rag, question, expected):
+    ans = rag.ask(question)
+    assert ans.status == "grounded" and expected in ans.answer
