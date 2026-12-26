@@ -11,9 +11,10 @@ The engine itself (tokeniser, BM25, extractive answerer, citation check) is grou
 """
 from __future__ import annotations
 
+import re
 from dataclasses import replace
 
-from grounded_rag.generator import Answer, generate
+from grounded_rag.generator import Answer, Citation, generate
 from grounded_rag.retriever import Hit
 
 from .analyzer import Analysis, Lexicon, analyze, default_lexicon, fold
@@ -62,6 +63,24 @@ def compatible(meta: dict, a: Analysis) -> bool:
     return True
 
 
+RANKING_SECTION = "Meilleurs buteurs"
+
+
+def is_ranking(section: str, meta: dict, a: Analysis) -> bool:
+    return meta.get("type") == a.doc_type and section.split(" > ")[-1].startswith(RANKING_SECTION)
+
+
+def leaders(text: str) -> list[str]:
+    """Lines of a "Meilleurs buteurs" passage that answer "who is first": every player tied for first place.
+
+    A team list is a single line and is quoted whole."""
+    lines = [ln for ln in text.split("\n")[1:] if ln.strip()]
+    goals = [re.search(r" : ([0-9]+) buts? ", ln) for ln in lines]
+    if not lines or not all(goals):
+        return lines[:1]
+    return [ln for ln, g in zip(lines, goals, strict=True) if g.group(1) == goals[0].group(1)]
+
+
 def _hard(a: Analysis) -> bool:
     """Filters precise enough that an empty result means 'not in the corpus' (refuse) rather than 'relax'."""
     return bool(a.date or a.competitions or len(a.teams) >= 2 or a.players)
@@ -102,6 +121,8 @@ class FootballRAG:
             s = float(scores[i])
             if s <= 0 or not compatible(c.meta, a):
                 continue
+            if a.ranking and not is_ranking(c.section, c.meta, a):
+                continue
             # passages of the document type the question is about come first, then the others
             preferred = 0 if (a.doc_type and c.meta.get("type") == a.doc_type) else 1
             ranked.append((preferred, -s, i))
@@ -137,4 +158,15 @@ class FootballRAG:
                 return Answer(question, "grounded", " ".join(p.answer for p in parts),
                               [c for p in parts for c in p.citations])
             return Answer(question, "refused", "Une des comparaisons n'est pas couverte par le corpus.")
+        if a.ranking:
+            return self._ask_ranking(question, a)
         return generate(a.canonical, focus(self._rank(a, self.top_k), a), self.rag.llm)
+
+    def _ask_ranking(self, question: str, a: Analysis) -> Answer:
+        hits = self._rank(a, 1)
+        if not hits:
+            return Answer(question, "refused", "Aucun classement des buteurs pour cette question.")
+        c = hits[0].chunk
+        quotes = leaders(c.text)
+        return Answer(question, "grounded", " ".join(quotes),
+                      [Citation(c.doc, c.section, q, c.id, c.page, 1) for q in quotes], hits=hits)

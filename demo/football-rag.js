@@ -310,7 +310,7 @@
     taken.sort(function (x, y) { return x[0] - y[0] || x[1] - y[1] || cmp(x[2], y[2]) || cmp(x[3], y[3]); });
 
     var a = { question: question, canonical: question, competitions: [], teams: [], players: [], date: null,
-      stage: null, doc_type: null, out_of_scope: null, focus_team: null, comparison: null };
+      stage: null, doc_type: null, out_of_scope: null, focus_team: null, ranking: null, comparison: null };
     var hasL1 = taken.some(function (t) { return t[2] === "comp" && t[3] === "Ligue 1"; });
     var years = taken.filter(function (t) { return t[2] === "year"; }).map(function (t) { return t[3]; });
     var seasons = taken.filter(function (t) { return t[2] === "season"; });
@@ -367,7 +367,24 @@
     else if (cue && a.teams.length >= 2 && !matchQ && a.competitions.length) {
       a.comparison = { kind: "team", entities: a.teams.slice(), metric: metric };
     }
+    var canon = fold(a.canonical).replace(/’/g, "'");
+    var said = function (list) { return list.some(function (c) { return findAll(c, folded).length > 0 || findAll(c, canon).length > 0; }); };
+    if (!a.comparison && a.players.length < 2 && a.teams.length < 2 && !a.out_of_scope) {
+      if (findAll("match le plus prolifique", canon).length) { /* stated in the corpus for each competition */ }
+      else if (said(cfg.ranking.scorers)) {
+        if (a.date || a.stage || said(cfg.ranking.limits)) a.out_of_scope = "ce classement n'est pas dans le corpus";
+        else if (a.competitions.length !== 1) a.out_of_scope = "précisez une compétition et une saison pour un classement des buteurs";
+        else if (a.competitions[0].indexOf("Ligue 1") === 0 && a.teams[0] !== "Paris Saint-Germain") {
+          a.out_of_scope = "classement des buteurs de Ligue 1, seuls les matchs du PSG sont couverts";
+        } else a.ranking = "buteurs";
+      } else if (said(cfg.ranking.others)) a.out_of_scope = "ce classement n'est pas dans le corpus";
+    }
+    if (a.teams.length === 1 && a.stage && a.stage !== "Phase de groupes" && !a.players.length && !a.out_of_scope &&
+        said(cfg.opponent_cues)) {
+      a.canonical = "Score final " + a.teams[0] + (a.competitions.length === 1 ? " en " + a.competitions[0] : "") + " " + a.stage;
+    }
     if (a.date || a.stage || (a.teams.length >= 2 && !a.comparison)) a.doc_type = "match";
+    else if (a.ranking) a.doc_type = a.teams.length ? "team" : "competition";
     else if (a.players.length && !a.comparison && !matchQ) a.doc_type = "player";
     else if (a.teams.length === 1 && !a.players.length && !matchQ) a.doc_type = "team";
     return a;
@@ -376,7 +393,7 @@
   // same keys and order as Analysis.filters() in Python: only the non-empty ones
   function filtersOf(a) {
     var f = {};
-    ["competitions", "teams", "players", "date", "stage", "doc_type", "out_of_scope", "focus_team"].forEach(function (k) {
+    ["competitions", "teams", "players", "date", "stage", "doc_type", "out_of_scope", "focus_team", "ranking"].forEach(function (k) {
       var v = a[k];
       if (v && (!Array.isArray(v) || v.length)) f[k] = v;
     });
@@ -405,6 +422,18 @@
     return true;
   }
 
+  function isRanking(chunk, a) {
+    return chunk.meta.type === a.doc_type && chunk.section.split(" > ").pop().indexOf("Meilleurs buteurs") === 0;
+  }
+
+  // "who is first": every player tied for first place; a team list is a single line, quoted whole
+  function leaders(text) {
+    var lines = text.split("\n").slice(1).filter(function (l) { return l.trim(); });
+    var goals = lines.map(function (l) { var m = / : ([0-9]+) buts? /.exec(l); return m && m[1]; });
+    if (!lines.length || goals.some(function (g) { return !g; })) return lines.slice(0, 1);
+    return lines.filter(function (l, i) { return goals[i] === goals[0]; });
+  }
+
   function hard(a) { return Boolean(a.date || a.competitions.length || a.teams.length >= 2 || a.players.length); }
 
   function Smart(engine, data) {
@@ -420,6 +449,7 @@
     for (var i = 0; i < chunks.length; i++) {
       var s = scores[i];
       if (s <= 0 || !compatible(chunks[i].meta, a)) continue;
+      if (a.ranking && !isRanking(chunks[i], a)) continue;
       ranked.push([a.doc_type && chunks[i].meta.type === a.doc_type ? 0 : 1, -s, i]);
     }
     if (!ranked.length && !hard(a)) {
@@ -474,6 +504,10 @@
         scored: [], hits: hits, parts: parts }
         : { status: "refused", answer: "Une des comparaisons n'est pas couverte par le corpus.", citations: [], scored: [],
           hits: hits, parts: parts };
+    } else if (a.ranking) {
+      var top = this.rank(a, 1), quotes = top.length ? leaders(top[0].chunk.text) : [];
+      res = { status: quotes.length ? "grounded" : "refused", answer: quotes.join(" "), scored: [], hits: top,
+        citations: quotes.map(function (s) { return { source: 1, quote: s, chunk: top[0].chunk }; }) };
     } else {
       var h = this.focus(this.rank(a, this.engine.params.top_k), a);
       res = this.engine.answer(a.canonical, h);
@@ -534,7 +568,7 @@
   function fmt(x, d) { return x.toFixed(d).replace(".", ","); }
 
   var FILTER_LABELS = { competitions: "compétition", teams: "équipes", players: "joueurs", date: "date", stage: "phase",
-    doc_type: "type de document", focus_team: "équipe ciblée" };
+    doc_type: "type de document", focus_team: "équipe ciblée", ranking: "classement" };
   var DOC_TYPES = { match: "match", player: "joueur", team: "équipe", competition: "compétition" };
 
   function mount(app, data) {
@@ -808,6 +842,7 @@
       if (useSmart) out.appendChild(analysisBox(r.analysis));
       if (r.status === "grounded") {
         out.appendChild(el("p", "frag-answer", r.answer));
+        out.appendChild(el("p", "muted frag-small", "Phrases copiées du corpus. Sans LLM, rien ne vérifie qu'elles répondent exactement à la question."));
         var cites = el("div", "chips frag-cites"), box = el("div", "frag-src"), buttons = [];
         box.hidden = true;
         r.citations.forEach(function (c, n) {

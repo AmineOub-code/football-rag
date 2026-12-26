@@ -123,3 +123,14 @@ test("paraphrases, comparisons and out-of-scope questions in the browser", () =>
   assert.strictEqual(oos.status, "refused");
   assert.match(oos.answer, /2023\/2024/);
 });
+
+test("top scorer: every player tied for first place, or a refusal when the corpus has no such ranking", () => {
+  const euro = smart.ask("Qui est le meilleur buteur de l'Euro 2024 ?");
+  assert.strictEqual(euro.status, "grounded");
+  assert.strictEqual(euro.citations.length, 6);
+  assert.ok(euro.citations.every((c) => / : 3 buts /.test(c.quote) && c.chunk.text.includes(c.quote)));
+  assert.match(smart.ask("Qui a marqué le plus de buts au Mondial ?").answer, /^1\. Kylian Mbappé \(France\) : 8 buts/);
+  for (const q of ["Qui est le meilleur buteur ?", "Qui est le meilleur buteur de Ligue 1 2021/2022 ?",
+    "Quelle équipe a marqué le plus de buts au Mondial ?"]) assert.strictEqual(smart.ask(q).status, "refused", q);
+  assert.match(smart.ask("Contre qui la France a perdu en demi-finale de l'Euro ?").answer, /Espagne 2 - 1 France/);
+});

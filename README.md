@@ -8,6 +8,15 @@
 **Des questions en français sur 173 matchs de football, des réponses qui citent leur source, ou un refus quand le
 corpus ne contient pas la réponse.**
 
+| Mesuré sans LLM, analyseur activé | Justes | Fausses | Refus à tort |
+|---|---|---|---|
+| 59 questions neuves, tournures prévues (autres joueurs, équipes et matchs qu'au réglage) | **58** | 0 | 1 |
+| 30 questions libres, écrites par un lecteur qui ne connaissait pas les règles | **22** | 2 | 6 |
+
+Le deuxième chiffre est celui qu'un visiteur rencontre. [Détail et limites](#questions-libres).
+
+**[Essayer dans le navigateur](https://ao-qbykf8letw.vercel.app/#p-rag)**
+
 Couverture : les matchs du PSG en Ligue 1 2021/22 et 2022/23, la Coupe du monde 2022 et l'Euro 2024
 ([StatsBomb Open Data](https://github.com/statsbomb/open-data)). Le corpus de 302 documents est **généré à partir
 des données d'événements** (buts, tirs, xG, cartons, remplacements, compositions) : aucune phrase n'est écrite à la
@@ -163,6 +172,23 @@ Le corpus enrichi (récit, déroulé minute par minute, xG par mi-temps) a fait 
 rattrape largement cette perte (Recall@3 de 100 % sur la v1). Latence médiane : 5 à 10 ms par question en Python
 (conteneur cloud, 2 cœurs), quelques millisecondes dans le navigateur.
 
+### Questions libres
+
+40 questions (`data/eval/questions_libres.json`) écrites par un agent IA qui jouait un visiteur : il avait lu le corpus,
+pas les règles ni les jeux de test. 30 ont leur réponse dans le corpus, 10 non. À refaire avec
+`node scripts/questions_libres.js --detail`.
+
+| Version | Justes sur 30 | Fausses | Refus à tort | Hors corpus refusées |
+|---|---|---|---|---|
+| Avant les règles de classement et d'adversaire | 19 | 5 | 6 | 9 sur 10 |
+| Après, première mesure | 21 | 2 | 7 | 9 sur 10 |
+| Après correction du refus à tort que ces règles avaient créé | 22 | 2 | 6 | 9 sur 10 |
+
+La dernière ligne a vu ces questions : elle est un peu optimiste. Cette version est partie d'un défaut sérieux. À
+« Qui est le meilleur buteur de l'Euro ? », la démo citait un joueur à un but, avec une source exacte. **Une phrase bien
+sourcée peut répondre à côté.** Un classement vient maintenant de la liste des buteurs du corpus, avec tous les
+ex æquo. Un classement que le corpus ne contient pas est refusé.
+
 ### Ce que disent ces chiffres, sans les embellir
 
 - **Le 100 % de la v2 est optimiste** : l'analyseur a été mis au point en lisant les échecs de ce jeu. Le chiffre à
@@ -170,8 +196,8 @@ rattrape largement cette perte (Recall@3 de 100 % sur la v1). Latence médiane :
   de réponses copiées du corpus, sans LLM.
 - **Le jeu réservé reprend les gabarits de la v2.** Il mesure la généralisation à d'autres entités et surnoms, pas
   à des formulations entièrement nouvelles : une tournure que les règles ne connaissent pas retombe sur la recherche
-  lexicale, qui reste fragile (29 % sur ces questions sans l'analyseur). À titre indicatif, sur 16 questions tournées
-  autrement, posées une seule fois, 8 réponses étaient justes : **le 98 % ne vaut que pour les tournures prévues.**
+  lexicale, qui reste fragile (29 % sur ces questions sans l'analyseur). Un premier essai sur 16 questions tournées
+  autrement donnait 8 réponses justes, les 30 questions libres 22 : **le 98 % ne vaut que pour les tournures prévues.**
 - **Le seul échec du jeu réservé est une vraie ambiguïté** : Maroc - Croatie s'est joué deux fois au Mondial 2022
   (0 - 0 en poules, 2 - 1 pour la troisième place) et la question ne précise pas lequel.
 - **Le refus hors corpus passe à 100 %** parce que l'analyseur connaît la couverture du corpus (compétitions,
@@ -226,3 +252,5 @@ Amine Oubraim · [LinkedIn](https://www.linkedin.com/in/amine-o-11769a202/) · p
 [grounded-rag](https://github.com/AmineOub-code/grounded-rag) (le moteur RAG),
 [football-analyst-agent](https://github.com/AmineOub-code/football-analyst-agent) (agent LLM sur les mêmes données),
 [football-analytics-yolo](https://github.com/AmineOub-code/football-analytics-yolo) (vision par ordinateur).
+
+Le code est développé avec des assistants IA.

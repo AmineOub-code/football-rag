@@ -66,6 +66,9 @@ SYNONYMS = [
     ("passes decisives", "passes décisives"), ("passes de", "passes décisives"), ("assists", "passes décisives"),
     ("offrandes", "passes décisives"), ("caviars", "passes décisives"),
     ("rencontre", "match"), ("affiche", "match"), ("partie", "match"),
+    ("match avec le plus de buts", "match le plus prolifique"),
+    ("match ou il y a eu le plus de buts", "match le plus prolifique"),
+    ("quel pays", "qui"), ("quelle equipe", "qui"), ("quelle selection", "qui"), ("quelle nation", "qui"),
     ("resultat", "score"), ("a donne quoi", "score final"), ("s'est termine", "score final"),
     ("s est termine", "score final"), ("s'est terminee", "score final"), ("s est terminee", "score final"),
     ("a la pause", "à la mi-temps"), ("a la mi-temps", "à la mi-temps"),
@@ -98,6 +101,21 @@ OUT_OF_SCOPE = [
 ]
 COMPARISON_CUES = ["le plus", "le moins", "plus de", "moins de", "davantage", "mieux", "compar", "versus", "vs",
                    "ou bien", "entre"]
+# rankings ("Qui est le meilleur buteur ?"): the corpus only ranks goal scorers, per competition or per team. Any other
+# ranking is refused: BM25 would return one entity that shares the words of the question, with a true but
+# irrelevant sentence.
+SCORER_RANKING_CUES = ["meilleur buteur", "meilleurs buteurs", "meilleure buteuse", "top buteur", "top buteurs",
+                       "top scorer", "classement des buteurs", "soulier d'or", "plus de buts",
+                       "plus grand nombre de buts", "plus marque"]
+OTHER_RANKING_CUES = ["meilleur", "meilleure", "meilleurs", "meilleures", "pire", "pires", "le plus de", "le plus d",
+                      "le plus grand nombre", "le plus souvent", "le moins de", "le moins d", "le moins souvent",
+                      "le plus marque", "le moins marque", "le plus tire", "classement"]
+# what the scorer lists do not cover: only part of the goals, or a ranking of something else than players
+SCORER_RANKING_LIMITS = ["penalty", "penaltys", "penalties", "tete", "contre son camp", "csc", "coup franc",
+                         "coups francs", "pied", "minute", "minutes", "mi-temps", "remplacant", "remplacants", "equipe",
+                         "equipes", "selection", "selections", "nation", "pays", "encaisse", "encaisses", "match",
+                         "matchs", "xg", "moins de buts", "passeur", "gardien", "defenseur", "jeune"]
+OPPONENT_CUES = ["contre qui", "face a qui", "quel adversaire", "quelle equipe"]
 MATCH_CUES = ["match", "rencontre", "affiche", "score", "mi-temps", "remplace", "carton", "titulaires", "minute",
               "date", "contre", "face a"]
 SCORER_CUES = ["marque", "buteur", "buteurs", "but de", "le but", "scor"]
@@ -158,6 +176,7 @@ class Analysis:
     doc_type: str | None = None
     out_of_scope: str | None = None
     focus_team: str | None = None  # "Qui a marqué POUR le Canada contre la Croatie ?" -> Canada
+    ranking: str | None = None  # "buteurs": answered from the "Meilleurs buteurs" list of the corpus
     comparison: dict | None = None  # {"kind": "player"|"team", "entities": [...], "metric": str}
 
     def filters(self) -> dict:
@@ -341,9 +360,38 @@ def analyze(question: str, lexicon: Lexicon) -> Analysis:
     elif cue and len(a.teams) >= 2 and not match_q and a.competitions:
         a.comparison = {"kind": "team", "entities": list(a.teams), "metric": metric}
 
+    # rankings: only the goal scorers of one competition (or of one team in it) are listed in the corpus
+    canon = fold(a.canonical).replace("’", "'")
+
+    def said(cues: list[str]) -> bool:
+        return any(_find(c, folded) or _find(c, canon) for c in cues)
+
+    if not a.comparison and len(a.players) < 2 and len(a.teams) < 2 and not a.out_of_scope:
+        if _find("match le plus prolifique", canon):
+            pass  # stated in the corpus for each competition
+        elif said(SCORER_RANKING_CUES):
+            if a.date or a.stage or said(SCORER_RANKING_LIMITS):
+                a.out_of_scope = "ce classement n'est pas dans le corpus"
+            elif len(a.competitions) != 1:
+                a.out_of_scope = "précisez une compétition et une saison pour un classement des buteurs"
+            elif a.competitions[0].startswith("Ligue 1") and a.teams != ["Paris Saint-Germain"]:
+                a.out_of_scope = "classement des buteurs de Ligue 1, seuls les matchs du PSG sont couverts"
+            else:
+                a.ranking = "buteurs"
+        elif said(OTHER_RANKING_CUES):
+            a.out_of_scope = "ce classement n'est pas dans le corpus"
+
+    # "Contre qui la France a perdu en demi-finale ?": the answer is the result of that match
+    if len(a.teams) == 1 and a.stage and a.stage != "Phase de groupes" and not a.players and not a.out_of_scope \
+            and said(OPPONENT_CUES):
+        comp = f" en {a.competitions[0]}" if len(a.competitions) == 1 else ""
+        a.canonical = f"Score final {a.teams[0]}{comp} {a.stage}"
+
     # document type the question is most likely about
     if a.date or a.stage or (len(a.teams) >= 2 and not a.comparison):
         a.doc_type = "match"
+    elif a.ranking:
+        a.doc_type = "team" if a.teams else "competition"
     elif a.players and not a.comparison and not match_q:
         a.doc_type = "player"
     elif len(a.teams) == 1 and not a.players and not match_q:
